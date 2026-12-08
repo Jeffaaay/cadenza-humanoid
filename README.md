@@ -3,6 +3,19 @@
 A personal humanoid robotics project exploring bimanual manipulation,
 imitation learning and fault-aware control, built on Enactic's OpenArm.
 
+## Paper-oriented research
+
+Cadenza Humanoid and [AMR Agentic Lab](https://github.com/Jeffaaay/amr-agentic-lab)
+are the owner's two main research tracks for future papers, confirmed on
+2026-12-08. This repository is the home for the humanoid track's research
+questions, implementations, experiment protocols, results and eventual manuscripts.
+
+The current question is whether abstract action perturbations predict
+imitation-policy performance and failure modes under physically grounded hardware
+faults. The [evaluation plan](BASELINES.md) and [milestones](#research-milestones)
+track the evidence needed before making paper claims. This direction update does
+not add experimental results or select a venue or submission date.
+
 ## Direction
 
 The long-term direction is a humanoid platform. Current work starts with a
