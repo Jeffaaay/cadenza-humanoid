@@ -1,4 +1,4 @@
-# Working on Cadenza Robotics
+# Working on Cadenza Humanoid
 
 - Active evaluation question (latest clarification, 2026-11-20): keep original CAD geometry, thickness and holes identical and test material substitution first. Do not answer this question by redesigning the cross section or changing robot platforms. The earlier printed-redesign production sequence below is a fallback, not the active experiment. See design/material-review/structural-screen/same-cad-materials.md and cad/README.md. Distinguish the scalar isotropic stiffness sensitivity (one independent J4 E=4730 solve) from full orthotropic/thermal/material validation; no complete substituted assembly has passed. Keep original geometry and previous result hashes unchanged. Explain actual tests and file availability before proposing new manufacturing work.
 

@@ -1,4 +1,37 @@
-# Cadenza Robotics
+# Cadenza Humanoid
+
+A personal humanoid robotics project exploring bimanual manipulation,
+imitation learning and fault-aware control, built on Enactic's OpenArm.
+
+## Direction
+
+The long-term direction is a humanoid platform. Current work starts with a
+bench-mounted arm and a fixed bimanual upper body; lower-body work comes later.
+The platform has not yet completed physical assembly or closed-loop task validation.
+
+The current engineering question is material substitution with the original CAD
+geometry, thickness and holes held fixed. Printed structural redesign remains a
+follow-up option. Existing motors and standard hardware are retained.
+
+## Explore the project
+
+- [Hardware and assembly](BUILD.md)
+- [Material assessment and CAD](design/material-review/README.md)
+- [Same-geometry material study](design/material-review/structural-screen/same-cad-materials.md)
+- [SmolVLA / ACT offline inference](experiments/offline-inference/README.md)
+- [Evaluation methods and fault-injection research](BASELINES.md)
+- [Research milestones](#research-milestones)
+
+Completed work includes CAD/material reviews, component-level mechanical
+screening and offline model inference. The research asks whether abstract action
+noise predicts policy failures under physically grounded hardware faults.
+Real-robot policy evaluation remains a later milestone.
+
+OpenArm attribution and component licenses remain with their original sources.
+Cadenza names this integration and research project.
+
+<details>
+<summary>Detailed engineering notes, milestones and project history</summary>
 
 当前验证问题（2026-11-20 最新澄清）：**先保持原 CAD 的形状、厚度、孔位不变，比较换打印材料的可行性。** 不把改厚/加筋/箱梁当作这道问题的答案。已补 [同 CAD 材料参数筛查与变形图](design/material-review/structural-screen/same-cad-materials.md)，以及 [CAD 文件清单、逐件预览与 Fusion 兼容性](design/material-review/cad/README.md)。下方打印重设计仍是备选制作计划，先不实施；它不是本次同形替材的验证结果。
 
@@ -113,3 +146,5 @@ M0 和 M1 可并行；M3 的离线设计也可提前，但正式实机故障比�
 复用或修改上游文件时保留原有版权、许可证与修改记录；后续新增外壳和控制代码分别记录来源。
 
 项目与研究计划更新：2026-11-20 后续澄清。当前优先重设计打印承力结构，尽量避免定制金属，先单侧桌面模型演示，再扩展固定双臂；必要标准五金保留，下半身后续再做。2026-11-18 研究协议保留；2026-11-19 部件 FEA 结果未改变，本次只重绘图解，没有新增求解或实机测量。
+
+</details>
