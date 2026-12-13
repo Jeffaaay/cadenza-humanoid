@@ -7,7 +7,7 @@
 ## 当前进度与下一步
 
 - 已有：OpenArm CAD/材料评估、部件机械筛查、SmolVLA/ACT 离线推理记录。
-- 本次新增：[ORCA STS + OpenArm 右手集成](experiments/orca-openarm/README.md)，已跑 6 个 MuJoCo 工况；C4 计数 5/5，起音时序失败。另有 [转接件概念 CAD](design/orca-adapter/README.md)；接口与制造未验证。
+- 本次新增：[ORCA STS + OpenArm 右手集成](experiments/orca-openarm/README.md)，已跑 6 个 MuJoCo 工况；C4 计数 5/5，起音时序失败。另有 [转接件概念 CAD](design/orca-adapter/README.md)；[追加复核](design/orca-adapter/VERIFICATION.md)发现原夹爪干涉和腕部额定力矩超限，当前不能用于制造。
 - 基准入口：[RoboPianist 基准入口](experiments/robopianist/README.md)，含固定上游版本、机器可读配置、默认预览的启动器、运行记录与 checkpoint 保存、主机层行为测试。
 - 尚未完成：RoboPianist 环境安装与 RL 训练、自己的 MIDI/指法准备、自研手定型、双手 OpenArm 联合演奏、实体装配验收、真实钢琴演奏。
 - 下一步软件实验：按基准入口准备独立 Linux/WSL2 或 macOS 环境，验证依赖，跑短程 smoke，再完成原版 Twinkle Twinkle 基准。短程 smoke 只检验流程，不代表学会弹琴。

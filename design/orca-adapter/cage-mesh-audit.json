@@ -1,0 +1,295 @@
+{
+  "bounds_mm": [
+    [
+      1.579188346862793,
+      9.311666488647461,
+      31.049692153930664
+    ],
+    [
+      135.57919311523438,
+      61.711666107177734,
+      129.64968872070312
+    ]
+  ],
+  "extents_mm": [
+    134.00000476837158,
+    52.39999961853027,
+    98.59999656677246
+  ],
+  "watertight": false,
+  "boundary_edges": 18,
+  "nonmanifold_edges": 12,
+  "circle_features": [
+    {
+      "section_x_mm": 3.579188346862793,
+      "local_yz_mm": [
+        34.09449280154224,
+        49.300005334217545
+      ],
+      "diameter_fit_mm": 4.199512376467757,
+      "max_fit_error_mm": 0.00025896192448549016,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.096401195565136,
+        68.800032168286
+      ],
+      "diameter_fit_mm": 1.8459973688648545,
+      "max_fit_error_mm": 0.002402984675203612,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.096069698106184,
+        29.80023367649568
+      ],
+      "diameter_fit_mm": 1.8476613638782888,
+      "max_fit_error_mm": 0.0025654437744390135,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.09579362059841,
+        42.550235244575546
+      ],
+      "diameter_fit_mm": 1.848354405112006,
+      "max_fit_error_mm": 0.0025083924857405293,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59619132207061,
+        29.80014374934501
+      ],
+      "diameter_fit_mm": 1.8484401569077238,
+      "max_fit_error_mm": 0.0026269079027499975,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59613207975718,
+        68.80017926342943
+      ],
+      "diameter_fit_mm": 1.8483588571546496,
+      "max_fit_error_mm": 0.0026425435248351725,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.09593001260923,
+        56.0496851163976
+      ],
+      "diameter_fit_mm": 1.848407102976444,
+      "max_fit_error_mm": 0.002448941729656484,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59610075685546,
+        51.550230105163294
+      ],
+      "diameter_fit_mm": 1.8483329688300356,
+      "max_fit_error_mm": 0.002657036015982439,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59601653362519,
+        25.299957099975643
+      ],
+      "diameter_fit_mm": 1.8465304454279223,
+      "max_fit_error_mm": 0.0018340816516224656,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.5960165595231,
+        73.29995655049105
+      ],
+      "diameter_fit_mm": 1.8465311342208826,
+      "max_fit_error_mm": 0.0018336898310336025,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59613630711902,
+        47.05017435566258
+      ],
+      "diameter_fit_mm": 1.8483269173216657,
+      "max_fit_error_mm": 0.0025516566623012826,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59601656246499,
+        20.799956964660268
+      ],
+      "diameter_fit_mm": 1.846531293495266,
+      "max_fit_error_mm": 0.0018328014940787174,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59613644616395,
+        42.55017428566421
+      ],
+      "diameter_fit_mm": 1.8483269292158309,
+      "max_fit_error_mm": 0.002551720062857865,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59601652808604,
+        16.299956332575334
+      ],
+      "diameter_fit_mm": 1.846530167809283,
+      "max_fit_error_mm": 0.0018333908376118035,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59601656484266,
+        82.2999572803771
+      ],
+      "diameter_fit_mm": 1.8465313876496425,
+      "max_fit_error_mm": 0.0018343865873032827,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59613633927042,
+        56.050174375066405
+      ],
+      "diameter_fit_mm": 1.8483267667344014,
+      "max_fit_error_mm": 0.0025515592029650147,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        42.59601656122356,
+        77.79995696810158
+      ],
+      "diameter_fit_mm": 1.846531562202663,
+      "max_fit_error_mm": 0.0018335260575264023,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.095967519620885,
+        51.54996797906908
+      ],
+      "diameter_fit_mm": 1.8464373756266381,
+      "max_fit_error_mm": 0.0018288043795128273,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.09596751799392,
+        73.30003388914557
+      ],
+      "diameter_fit_mm": 1.8464369502454554,
+      "max_fit_error_mm": 0.001828747955032295,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.09596753011459,
+        25.300034355284247
+      ],
+      "diameter_fit_mm": 1.8464363542200521,
+      "max_fit_error_mm": 0.0018282487975695982,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.095967519620665,
+        47.05003430975003
+      ],
+      "diameter_fit_mm": 1.8464373756266381,
+      "max_fit_error_mm": 0.0018288043801656384,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.095967522181624,
+        20.80003430720813
+      ],
+      "diameter_fit_mm": 1.8464371069055343,
+      "max_fit_error_mm": 0.0018278347865424704,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.09596752217869,
+        16.300033580605493
+      ],
+      "diameter_fit_mm": 1.8464360814439829,
+      "max_fit_error_mm": 0.001828288979500936,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.09596757632034,
+        82.30003457548835
+      ],
+      "diameter_fit_mm": 1.8464372708969725,
+      "max_fit_error_mm": 0.0018297307913919258,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        49.0959675196209,
+        77.80003430974986
+      ],
+      "diameter_fit_mm": 1.8464373756207273,
+      "max_fit_error_mm": 0.001828804382831839,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        33.09591765930517,
+        13.449943870257876
+      ],
+      "diameter_fit_mm": 3.992295760969288,
+      "max_fit_error_mm": 0.0039527273213804115,
+      "status": "mesh hole geometry only; fastener use not established"
+    },
+    {
+      "section_x_mm": 133.57919311523438,
+      "local_yz_mm": [
+        33.09591769581675,
+        85.15005917252373
+      ],
+      "diameter_fit_mm": 3.992295533724762,
+      "max_fit_error_mm": 0.003953297610422846,
+      "status": "mesh hole geometry only; fastener use not established"
+    }
+  ],
+  "assembly_transform_verified": false
+}

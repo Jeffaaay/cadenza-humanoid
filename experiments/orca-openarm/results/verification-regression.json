@@ -1,0 +1,14 @@
+{
+  "all_six_result_summaries_equal": true,
+  "cases": {
+    "sweep": true,
+    "nominal": true,
+    "no-contact": true,
+    "no-motion": true,
+    "heavy": true,
+    "delay-150pct": true
+  },
+  "old_sha256": "7419f44dd6df3206924bdd010c8375490aa2085e044a48300f39061aee69b440",
+  "new_sha256": "7419f44dd6df3206924bdd010c8375490aa2085e044a48300f39061aee69b440",
+  "original_criteria_unchanged": true
+}

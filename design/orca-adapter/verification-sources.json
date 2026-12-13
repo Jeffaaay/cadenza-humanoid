@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13",
+  "integration_baseline_commit": "8a93ad61440ec8df3042ddf83a7f15b020161380",
+  "openarm": {
+    "source": "https://github.com/enactic/openarm_hardware/releases",
+    "file": "OpenArm_2.0.STEP",
+    "sha256": "0f97a5fb308d5b09353aa67bbd32d7c08e55dc5629bcbe20c12f71c82ef13c94"
+  },
+  "sts": {
+    "source": "https://github.com/George121380/orca-hand-sim2real",
+    "commit": "b687ecac86d081108755eb187325daaffbae7bf0",
+    "cage_sha256": "2d670545f80a3284b4fbd04f0d237c382796edc7053111ba78840db48ed22560",
+    "full_assembly_step_in_pinned_tree": false
+  },
+  "official_orca_v1_reference": {
+    "source": "https://github.com/orcahand/orcahand_hardware",
+    "commit": "0ce26465a4f67c8ab3391cf157853ac24b1fb9c1",
+    "path": "orca_v1/ORCA_Assembly/ORCA_v1.step",
+    "sha256": "d34b5e7b51ff1b01765a02505de76bf3fd2babebd12bd7dd8e13d8014d49cf41",
+    "applicability": "original Dynamixel assembly only; does not establish STS replacement transforms"
+  },
+  "rated_torque_source": "https://docs.openarm.dev/hardware/openarm-2.0/motor/",
+  "payload_definition_source": "https://docs.openarm.dev/hardware/openarm-2.0/general/",
+  "C018_model_source": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3215-c018/main/",
+  "physical_hardware_inspected": false
+}

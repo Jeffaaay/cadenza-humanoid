@@ -117,3 +117,5 @@ M4 若发现预测偏差，先分析故障机制和可观测量，再决定是�
 ## ORCA STS 集成诊断 — 2026-12-13
 
 新增 [experiments/orca-openarm](experiments/orca-openarm/README.md)，与原版 Shadow/RoboPianist 基准分开。6 个刚体仿真工况已执行：17 关节动作、5 次 C4 计数、无接触/无动作反证，以及加重/加延迟敏感性。按键计数正确而起音时序失败，完整记录保留。没有训练策略、双手歌曲、实机成绩或 Shadow/ORCA 性能优劣结论。
+
+追加复核：六工况重跑摘要与原记录一致。独立额定力矩筛查发现标称工况 J7 全程超过 3 N·m，静止保持约 3.51 N·m；当前计数正确不等于可持续演奏。详见 [audit.py](experiments/orca-openarm/audit.py) 和 [全项复核](design/orca-adapter/VERIFICATION.md)。

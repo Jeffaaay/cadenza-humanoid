@@ -227,6 +227,8 @@
     "sources_lock": "experiments/orca-openarm/sources.lock.json",
     "fork": "https://github.com/Jeffaaay/orca-hand-sim2real",
     "status": "six right-arm/right-hand rigid-body simulation cases executed; note count passes, timing fails; adapter CAD concept only",
-    "hardware_unvalidated": true
+    "hardware_unvalidated": true,
+    "verification": "All six summaries reproduced; nominal J7 exceeds 3 Nm rated torque; candidate adapter intersects retained gripper; no fabrication release",
+    "verification_sources": "design/orca-adapter/verification-sources.json"
   }
 }

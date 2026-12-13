@@ -1,5 +1,7 @@
 # OpenArm 2.0 + ORCA STS：右手集成与按键诊断
 
+**追加复核：六个工况已重跑并逐项对照一致；当前姿态 J7 在整个 10 秒内超过官方 3 N·m 额定值。** 新的 `audit.py` 会检查额定力矩与完整接触记录，当前应失败。机械装配也未通过，见 [全项复核](../../design/orca-adapter/VERIFICATION.md)。
+
 2026-12-13 已在 Windows / Python 3.12 / MuJoCo 4.1.0 实际运行。右臂 7 关节、ORCA 右手 17 自由度、88 个被动琴键；尚未集成左手、训练 RL 或演奏完整曲目。
 
 社区改版完整保存于 [Jeffaaay/orca-hand-sim2real](https://github.com/Jeffaaay/orca-hand-sim2real)，源作者是 [George121380](https://github.com/George121380/orca-hand-sim2real)。集成固定使用 `b687ecac86d081108755eb187325daaffbae7bf0`，不随 fork 的后续变化漂移。

@@ -1,0 +1,146 @@
+{
+  "scene_sha256": "a8755f8c0d78b30cf4ae2957850bb83c55f1ff7fe7abd582a3d17eeccc3d9227",
+  "checks": {
+    "recorded_events_reproduced": true,
+    "onset_within_100ms": false,
+    "arm_below_rated_torque_in_this_pose": false,
+    "only_expected_key_contact": true
+  },
+  "all_checks_pass": false,
+  "events": [
+    {
+      "time_s": 2.777999999999805,
+      "midi": 60,
+      "type": "on"
+    },
+    {
+      "time_s": 2.9289999999997884,
+      "midi": 60,
+      "type": "off"
+    },
+    {
+      "time_s": 3.976999999999673,
+      "midi": 60,
+      "type": "on"
+    },
+    {
+      "time_s": 4.125999999999713,
+      "midi": 60,
+      "type": "off"
+    },
+    {
+      "time_s": 5.1770000000000636,
+      "midi": 60,
+      "type": "on"
+    },
+    {
+      "time_s": 5.328000000000114,
+      "midi": 60,
+      "type": "off"
+    },
+    {
+      "time_s": 6.377000000000464,
+      "midi": 60,
+      "type": "on"
+    },
+    {
+      "time_s": 6.526000000000514,
+      "midi": 60,
+      "type": "off"
+    },
+    {
+      "time_s": 7.577000000000865,
+      "midi": 60,
+      "type": "on"
+    },
+    {
+      "time_s": 7.7280000000009155,
+      "midi": 60,
+      "type": "off"
+    }
+  ],
+  "onset_delay_s": [
+    0.7779999999998051,
+    0.7769999999996728,
+    0.7770000000000632,
+    0.7770000000004638,
+    0.7770000000008652
+  ],
+  "all_contacts": {
+    "key_60 / right_index_ip": {
+      "steps": 2987,
+      "min_distance_m": -0.0003177674823902991,
+      "first_s": 2.2219999999998663,
+      "last_s": 7.738000000000919,
+      "max_normal_force_N": 7.079715081075236
+    }
+  },
+  "arm_rated_torque_Nm": [
+    20,
+    20,
+    9,
+    9,
+    3,
+    3,
+    3
+  ],
+  "arm_peak_torque_Nm": [
+    14.57518416502478,
+    0.8400639523900963,
+    1.412770084720691,
+    5.018893142796401,
+    1.2907297235337936,
+    0.4493093598543023,
+    3.55426065662796
+  ],
+  "arm_time_over_rated_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    10.0
+  ],
+  "hand_time_at_assumed_torque_cap_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.105,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "first_press_max_normalized_key_stroke": 0.8358032287466302,
+  "J7_initial_hold_mean_Nm": 3.5077262627246792,
+  "payload_mass_kg": 1.7867299999999997,
+  "payload_com_world_m": [
+    0.41039362861583706,
+    -0.029255891702626876,
+    0.6294057958470313
+  ],
+  "payload_gravity_moment_J7_Nm": -3.2203536534744748,
+  "J7_axis_world": [
+    9.015777122489688e-05,
+    -0.999999994571937,
+    5.222741561259486e-05
+  ],
+  "J7_origin_world_m": [
+    0.22666363066918122,
+    -0.008436336861273437,
+    0.7392693085843857
+  ],
+  "torque_source": "https://docs.openarm.dev/hardware/openarm-2.0/motor/",
+  "motor_mapping": "Pinned shared_right_arm.xml: J1/J2 DM8009, J3/J4 DM4340, J5/J6/J7 DM4310",
+  "limits": "10-second model screen; no thermal model, manufacturing validation or actual robot measurement"
+}

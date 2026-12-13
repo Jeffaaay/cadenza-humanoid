@@ -1,0 +1,532 @@
+{
+  "input_sha256": {
+    "openarm_step": "0f97a5fb308d5b09353aa67bbd32d7c08e55dc5629bcbe20c12f71c82ef13c94",
+    "cage_stl": "2d670545f80a3284b4fbd04f0d237c382796edc7053111ba78840db48ed22560",
+    "01_arm_flange_CONCEPT.step": "29c31d8a860b729bbac029f8014073089b3ee943356a6995eba3af1aa30a65db",
+    "02_hand_carrier_INTERFACE_PENDING.step": "673e3ebd75fe8b04b0826d7e0aa401dafb9da918464d011d28e7ed7fc14a780e",
+    "03_cover_front_FIT_ONLY.step": "6633bb2f56aebef619fcb37fa8e3b6c917144f5a8f48b5762ee3ea0995459aef",
+    "04_cover_back_FIT_ONLY.step": "2b2ae61896b8eb8df6fc00e7a9d7316da1e81930433a21e6d8cab55551076bc4"
+  },
+  "screened_pose": "Adapter XY aligned to first end-efector_base_4310; adapter bottom at source base Z=7 mm. This is a tested candidate pose, not the previous MuJoCo mount transform.",
+  "existing_six_fasteners": [
+    {
+      "name": "CBE3-8_simplified",
+      "xy_mm": [
+        21.65063509461099,
+        -12.499999999999986
+      ],
+      "z_range_mm": [
+        -4.4999999999999964,
+        6.5000000000000036
+      ]
+    },
+    {
+      "name": "CBE3-8_simplified",
+      "xy_mm": [
+        21.65063509461099,
+        12.500000000000039
+      ],
+      "z_range_mm": [
+        -4.499999999999997,
+        6.500000000000003
+      ]
+    },
+    {
+      "name": "CBE3-8_simplified",
+      "xy_mm": [
+        -21.65063509461096,
+        -12.50000000000001
+      ],
+      "z_range_mm": [
+        -4.4999999999999964,
+        6.5000000000000036
+      ]
+    },
+    {
+      "name": "CBE3-8_simplified",
+      "xy_mm": [
+        3.065866535117399e-17,
+        25.00000000000005
+      ],
+      "z_range_mm": [
+        -4.4999999999999964,
+        6.5000000000000036
+      ]
+    },
+    {
+      "name": "CBE3-8_simplified",
+      "xy_mm": [
+        -21.65063509461096,
+        12.50000000000001
+      ],
+      "z_range_mm": [
+        -4.4999999999999964,
+        6.5000000000000036
+      ]
+    },
+    {
+      "name": "CBE3-8_simplified",
+      "xy_mm": [
+        1.457341798024533e-17,
+        -24.999999999999993
+      ],
+      "z_range_mm": [
+        -4.499999999999983,
+        6.500000000000017
+      ]
+    }
+  ],
+  "motor_nominal_tap_bores": [
+    {
+      "xy_mm": [
+        3.061147670044989e-15,
+        -25.0
+      ],
+      "diameter_mm": 2.499999999999995,
+      "z_range_mm": [
+        -4.999999999999999,
+        1.7763568394002505e-15
+      ]
+    },
+    {
+      "xy_mm": [
+        -21.650635094610983,
+        -12.499999999999858
+      ],
+      "diameter_mm": 2.499999999999995,
+      "z_range_mm": [
+        -4.999999999999999,
+        1.034891462267767e-15
+      ]
+    },
+    {
+      "xy_mm": [
+        -21.65063509461092,
+        12.500000000000142
+      ],
+      "diameter_mm": 2.499999999999995,
+      "z_range_mm": [
+        -5.000000000000001,
+        -3.6368728093039906e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        -3.1838568434007843e-15,
+        25.0
+      ],
+      "diameter_mm": 2.5000000000000093,
+      "z_range_mm": [
+        -5.000000000000002,
+        -8.881784197001252e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        21.650635094610983,
+        12.500000000000059
+      ],
+      "diameter_mm": 2.500000000000002,
+      "z_range_mm": [
+        -5.000000000000001,
+        -8.881784197001252e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        21.65063509461092,
+        -12.500000000000142
+      ],
+      "diameter_mm": 2.500000000000002,
+      "z_range_mm": [
+        -4.999999999999999,
+        8.881784197001252e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        21.65063509461092,
+        -12.500000000000142
+      ],
+      "diameter_mm": 2.500000000000002,
+      "z_range_mm": [
+        -4.999999999999999,
+        8.881784197001252e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        21.650635094610983,
+        12.500000000000059
+      ],
+      "diameter_mm": 2.500000000000002,
+      "z_range_mm": [
+        -5.000000000000001,
+        -8.881784197001252e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        -3.1838568434007843e-15,
+        25.0
+      ],
+      "diameter_mm": 2.5000000000000093,
+      "z_range_mm": [
+        -5.000000000000002,
+        -8.881784197001252e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        -21.65063509461092,
+        12.500000000000142
+      ],
+      "diameter_mm": 2.499999999999995,
+      "z_range_mm": [
+        -5.000000000000001,
+        -3.6202480565860995e-16
+      ]
+    },
+    {
+      "xy_mm": [
+        -21.650635094610983,
+        -12.499999999999858
+      ],
+      "diameter_mm": 2.499999999999995,
+      "z_range_mm": [
+        -4.999999999999999,
+        1.036553937539556e-15
+      ]
+    },
+    {
+      "xy_mm": [
+        3.061147670044989e-15,
+        -25.0
+      ],
+      "diameter_mm": 2.499999999999995,
+      "z_range_mm": [
+        -4.999999999999999,
+        1.7763568394002505e-15
+      ]
+    }
+  ],
+  "thread_limit": "CAD bores are 2.5 mm diameter and 5 mm depth; actual threaded engagement and bottom clearance must be verified. Original six fasteners are CBE3-8.",
+  "intersections": [
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "end-efector_base_4310",
+      "part_center_mm": [
+        -16.591098593788683,
+        2.6820189254714374e-15,
+        3.3990054070113467
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "end-efector_base_4310",
+      "part_center_mm": [
+        -16.591098593788683,
+        2.6820189254714374e-15,
+        3.3990054070113467
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "end-efector_base_4310",
+      "part_center_mm": [
+        -16.591098593788683,
+        2.6820189254714374e-15,
+        3.3990054070113467
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "end-efector_base_4310",
+      "part_center_mm": [
+        -16.591098593788683,
+        2.6820189254714374e-15,
+        3.3990054070113467
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        1.9737369766907147e-09,
+        2.1806244986197412e-08,
+        10.999999999999993
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        1.9737369766907147e-09,
+        2.1806244986197412e-08,
+        10.999999999999993
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        1.9737369766907147e-09,
+        2.1806244986197412e-08,
+        10.999999999999993
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        1.9737369766907147e-09,
+        2.1806244986197412e-08,
+        10.999999999999993
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        -35.99999998587571,
+        1.6730635515795603e-08,
+        11.000000000000007
+      ],
+      "intersection_mm3": 1159.545626653812
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        -35.99999998587571,
+        1.6730635515795603e-08,
+        11.000000000000007
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        -35.99999998587571,
+        1.6730635515795603e-08,
+        11.000000000000007
+      ],
+      "intersection_mm3": 131.75816817187504
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "GEAHS1.0-36-6-A-17-QFC24-M3_b_simplified",
+      "part_center_mm": [
+        -35.99999998587571,
+        1.6730635515795603e-08,
+        11.000000000000007
+      ],
+      "intersection_mm3": 134.2364884827684
+    },
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "end-efector_shaft_A_4310",
+      "part_center_mm": [
+        -0.6592002508590266,
+        -0.6442092209828554,
+        5.798843898123621
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "end-efector_shaft_A_4310",
+      "part_center_mm": [
+        -0.6592002508590266,
+        -0.6442092209828554,
+        5.798843898123621
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "end-efector_shaft_A_4310",
+      "part_center_mm": [
+        -0.6592002508590266,
+        -0.6442092209828554,
+        5.798843898123621
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "end-efector_shaft_A_4310",
+      "part_center_mm": [
+        -0.6592002508590266,
+        -0.6442092209828554,
+        5.798843898123621
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "end-efector_shaft_B_4310",
+      "part_center_mm": [
+        -36.000000000000014,
+        -1.5468359696842535e-14,
+        8.710506991215926
+      ],
+      "intersection_mm3": 228.72449999189328
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "end-efector_shaft_B_4310",
+      "part_center_mm": [
+        -36.000000000000014,
+        -1.5468359696842535e-14,
+        8.710506991215926
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "end-efector_shaft_B_4310",
+      "part_center_mm": [
+        -36.000000000000014,
+        -1.5468359696842535e-14,
+        8.710506991215926
+      ],
+      "intersection_mm3": 48.971911557191305
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "end-efector_shaft_B_4310",
+      "part_center_mm": [
+        -36.000000000000014,
+        -1.5468359696842535e-14,
+        8.710506991215926
+      ],
+      "intersection_mm3": 49.47429845116123
+    },
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "DM4310_simplified",
+      "part_center_mm": [
+        8.21967896651419e-15,
+        -1.6534837294246284e-15,
+        -22.23989694531904
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "DM4310_simplified",
+      "part_center_mm": [
+        8.21967896651419e-15,
+        -1.6534837294246284e-15,
+        -22.23989694531904
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "DM4310_simplified",
+      "part_center_mm": [
+        8.21967896651419e-15,
+        -1.6534837294246284e-15,
+        -22.23989694531904
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "DM4310_simplified",
+      "part_center_mm": [
+        8.21967896651419e-15,
+        -1.6534837294246284e-15,
+        -22.23989694531904
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "01_arm_flange_CONCEPT",
+      "openarm_part": "end-efector_cover_4310",
+      "part_center_mm": [
+        -27.647629378579644,
+        0.8783550523157232,
+        -16.653708391063272
+      ],
+      "intersection_mm3": 3047.497977509404
+    },
+    {
+      "adapter_part": "02_hand_carrier_INTERFACE_PENDING",
+      "openarm_part": "end-efector_cover_4310",
+      "part_center_mm": [
+        -27.647629378579644,
+        0.8783550523157232,
+        -16.653708391063272
+      ],
+      "intersection_mm3": 0.0
+    },
+    {
+      "adapter_part": "03_cover_front_FIT_ONLY",
+      "openarm_part": "end-efector_cover_4310",
+      "part_center_mm": [
+        -27.647629378579644,
+        0.8783550523157232,
+        -16.653708391063272
+      ],
+      "intersection_mm3": 35.294216780542946
+    },
+    {
+      "adapter_part": "04_cover_back_FIT_ONLY",
+      "openarm_part": "end-efector_cover_4310",
+      "part_center_mm": [
+        -27.647629378579644,
+        0.8783550523157232,
+        -16.653708391063272
+      ],
+      "intersection_mm3": 26.182961993633175
+    }
+  ],
+  "checks": {
+    "six_existing_PCD50_fasteners_identified": true,
+    "candidate_clear_of_retained_gripper_parts": false,
+    "upstream_cage_mesh_watertight": false
+  },
+  "cage": {
+    "bounds_mm": [
+      [
+        1.579188346862793,
+        9.311666488647461,
+        31.049692153930664
+      ],
+      [
+        135.57919311523438,
+        61.711666107177734,
+        129.64968872070312
+      ]
+    ],
+    "extents_mm": [
+      134.00000476837158,
+      52.39999961853027,
+      98.59999656677246
+    ],
+    "boundary_edges": 18,
+    "nonmanifold_edges": 12,
+    "assembly_transform_verified": false
+  },
+  "unresolved": [
+    "STS cage half-to-half and tower transforms",
+    "hand-side fastening and antirotation datum",
+    "fastener specification and tool/removal sweep",
+    "actual mass, center of mass, tendon loading and thermal behavior",
+    "connector body, strain relief and bend radius",
+    "stiffness, fatigue and manufactured tolerances"
+  ],
+  "approved_for_fabrication": false
+}

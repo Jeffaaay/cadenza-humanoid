@@ -43,3 +43,5 @@
 ## ORCA STS 候选集成 — 2026-12-13
 
 社区仓库已完整 fork 到 [Jeffaaay/orca-hand-sim2real](https://github.com/Jeffaaay/orca-hand-sim2real)。[右手联合仿真](experiments/orca-openarm/README.md)与[短转接件概念](design/orca-adapter/README.md)已保存。转接件为金属座、独立托板和两片外罩；已有 STEP/STL 和自身几何检查，手侧孔位/定位/工具空间仍未冻结。整手和转接质量按假设纳入仿真，没有装配、加工、采购或实机运动。
+
+追加完整 CAD 复核发现：PCD 50 孔已由原夹爪 M3×8 螺钉占用；当前转接件与保留的齿轮、轴及外罩干涉。手侧装配变换、固定、工具空间与线束尚未验证。详见 [全项复核](design/orca-adapter/VERIFICATION.md)，当前不应加工。
