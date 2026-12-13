@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13",
+  "repositories": {
+    "sts": {"url": "https://github.com/Jeffaaay/orca-hand-sim2real.git", "upstream": "https://github.com/George121380/orca-hand-sim2real", "commit": "b687ecac86d081108755eb187325daaffbae7bf0"},
+    "orca": {"url": "https://github.com/orcahand/orcahand_description.git", "commit": "b9b349a21ee0238c62b6cf92ae7597027867adf8"},
+    "openarm": {"url": "https://github.com/enactic/openarm_mujoco.git", "commit": "e7deadedb4efab16f7ae9dae0261bcefc726ae6e"},
+    "piano_reference": {"url": "https://github.com/google-research/robopianist", "commit": "0d9736c64eba5faafdf214ed7d38d648ffbd5c7f", "scope": "key dimensions and passive spring parameters only"}
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "target": [0.615, 0.0, 0.513],
+  "rest": {"index_mcp": 0.0, "index_pip": 0.0, "index_abd": 0.0},
+  "press": {"index_mcp": 0.40, "index_pip": 0.35}
+}

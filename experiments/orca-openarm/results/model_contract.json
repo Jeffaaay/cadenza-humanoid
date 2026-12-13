@@ -1,0 +1,23 @@
+{
+  "right_hand_only": true,
+  "arm_dof": 7,
+  "hand_dof": 17,
+  "passive_keys": 88,
+  "adapter_mass_kg": 0.25,
+  "adapter_CAD_solid_mass_kg": 0.2353,
+  "sts_bank_mass_kg": 1.32,
+  "bank_envelope_mm": [
+    134,
+    104.8,
+    98.6
+  ],
+  "bank_status": "inferred pair of 134x52.4x98.6 mm housings plus wrist neck; individual upstream STLs are not registered assembly CAD",
+  "mount_status": "provisional rigid transform; flange features screened from CAD, mating pose and stack unverified",
+  "hand_transmission": "upstream joint actuators plus delayed acceleration/speed limited STS setpoint; tendon elasticity/friction not physically resolved",
+  "force_limit_Nm": 0.3,
+  "force_limit_status": "unmeasured community nominal, not rated STS stall torque",
+  "mass_status": "unweighed hand estimate; adapter solid CAD mass + fastener allowance; test added 0.5 kg sensitivity",
+  "retained_arm_housing": "original wrist/gripper base inertia retained, pinch fingers and camera removed; likely conservative mass",
+  "community_timing_discrepancy": "README/per_joint CSV ~80 ms; upstream PPO servo.py uses45 ms; this screen uses per-joint CSV delays",
+  "scene_sha256": "a8755f8c0d78b30cf4ae2957850bb83c55f1ff7fe7abd582a3d17eeccc3d9227"
+}

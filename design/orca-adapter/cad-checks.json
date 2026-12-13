@@ -1,0 +1,162 @@
+{
+  "status": "concept only; not released for manufacture",
+  "flange_evidence": "six dia3.4 cylindrical holes on PCD50 observed in OpenArm2 end-efector_base_4310 STEP; mating function, thread, depth and handed pose require confirmation",
+  "openarm_source_STEP_sha256": "0f97a5fb308d5b09353aa67bbd32d7c08e55dc5629bcbe20c12f71c82ef13c94",
+  "flange_hole_xy_mm": [
+    [
+      21.650635,
+      12.5
+    ],
+    [
+      0.0,
+      25.0
+    ],
+    [
+      -21.650635,
+      12.5
+    ],
+    [
+      -21.650635,
+      -12.5
+    ],
+    [
+      -0.0,
+      -25.0
+    ],
+    [
+      21.650635,
+      -12.5
+    ]
+  ],
+  "stack_height_mm": 24,
+  "carrier_mm": [
+    142,
+    114,
+    4
+  ],
+  "carrier_slots": "four 20x4.5 mm slots are proposed adapter features, NOT measured ORCA mounting holes",
+  "shell": "two 2 mm nominal lofted half covers, removable M2.5 concept fixings and 20x12 mm rear cable opening",
+  "parts": [
+    {
+      "part": "01_arm_flange_CONCEPT",
+      "valid_solid": true,
+      "solids": 1,
+      "material_assumption": "aluminium",
+      "volume_mm3": 13561.360131640846,
+      "solid_mass_g": 36.615672355430284,
+      "bounding_box_mm": [
+        64.04385111226254,
+        64.04385111226254,
+        18.025001857396962
+      ],
+      "mesh_bounds_mm": [
+        [
+          -32.0,
+          -32.0,
+          0.0
+        ],
+        [
+          32.0,
+          32.0,
+          18.0
+        ]
+      ],
+      "mesh_watertight": true
+    },
+    {
+      "part": "02_hand_carrier_INTERFACE_PENDING",
+      "valid_solid": true,
+      "solids": 1,
+      "material_assumption": "aluminium",
+      "volume_mm3": 58533.88089764084,
+      "solid_mass_g": 158.04147842363028,
+      "bounding_box_mm": [
+        142.00979033296244,
+        114.00979033296245,
+        4.025174827617661
+      ],
+      "mesh_bounds_mm": [
+        [
+          -71.0,
+          -57.0,
+          18.0
+        ],
+        [
+          71.0,
+          57.0,
+          22.0
+        ]
+      ],
+      "mesh_watertight": true
+    },
+    {
+      "part": "03_cover_front_FIT_ONLY",
+      "valid_solid": true,
+      "solids": 1,
+      "material_assumption": "printed_shell",
+      "volume_mm3": 16167.313312793944,
+      "solid_mass_g": 20.04746850786449,
+      "bounding_box_mm": [
+        169.25350480557572,
+        75.68962827950857,
+        31.628850388422663
+      ],
+      "mesh_bounds_mm": [
+        [
+          -77.0,
+          -63.0,
+          0.0
+        ],
+        [
+          77.0,
+          -0.25,
+          24.0
+        ]
+      ],
+      "mesh_watertight": true
+    },
+    {
+      "part": "04_cover_back_FIT_ONLY",
+      "valid_solid": true,
+      "solids": 1,
+      "material_assumption": "printed_shell",
+      "volume_mm3": 16637.27477091172,
+      "solid_mass_g": 20.630220715930534,
+      "bounding_box_mm": [
+        178.1631752462929,
+        80.14446349986717,
+        40.163175246292894
+      ],
+      "mesh_bounds_mm": [
+        [
+          -77.0,
+          0.25,
+          0.0
+        ],
+        [
+          77.0,
+          63.0,
+          24.0
+        ]
+      ],
+      "mesh_watertight": true
+    }
+  ],
+  "total_solid_mass_g": 235.3348400028556,
+  "unknowns": [
+    "full assembled STS cage pose and screw-hole coordinates",
+    "OpenArm delivered wrist revision, thread engagement and locating surface",
+    "cable connector sizes, bend radius, cooling openings",
+    "static stiffness, fastener strength, fatigue, printed tolerances",
+    "cover removal/tool access with physical cage installed"
+  ],
+  "internal_part_overlap_mm3": {
+    "01_arm_flange_CONCEPT / 02_hand_carrier_INTERFACE_PENDING": 0,
+    "01_arm_flange_CONCEPT / 03_cover_front_FIT_ONLY": 0,
+    "01_arm_flange_CONCEPT / 04_cover_back_FIT_ONLY": 0,
+    "02_hand_carrier_INTERFACE_PENDING / 03_cover_front_FIT_ONLY": 0,
+    "02_hand_carrier_INTERFACE_PENDING / 04_cover_back_FIT_ONLY": 0,
+    "03_cover_front_FIT_ONLY / 04_cover_back_FIT_ONLY": 0
+  },
+  "internal_overlap_check_pass": true
+}

@@ -1,0 +1,19 @@
+OpenArm + ORCA STS integration, 2026-12-13
+
+Upstream authors retain authorship of their mechanisms, assets and algorithms.
+Exact revisions and repository URLs are recorded in sources.lock.json.
+
+OpenArm MuJoCo: Enactic, Apache-2.0.
+ORCA v1 description: orcahand contributors, MIT at the pinned revision.
+ORCA STS sim2real: George121380 and contributors, MIT software;
+hardware is CC BY-NC-SA 4.0 (see upstream hardware/LICENSE).
+RoboPianist: Kevin Zakka and the RoboPianist contributors, Apache-2.0.
+Piano dimensions and passive key spring/mass parameters inform the generated
+keyboard. This integration does not run its RL environment or claim to
+reproduce the paper's benchmark.
+
+Adaptations: right-arm-only assembly, provisional rigid hand mount, estimated
+STS housing and mass, delayed/rate-limited joint setpoints, passive 88-key
+scene, deterministic contact diagnostics, and adapter concept CAD.
+These simulations do not validate actual tendon transmission or manufactured
+hardware. Timing failure and development failures are retained.

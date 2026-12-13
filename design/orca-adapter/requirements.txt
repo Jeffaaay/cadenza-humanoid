@@ -1,0 +1,5 @@
+cadquery==2.8.0
+trimesh==5.2.5
+matplotlib==3.11.2
+mujoco==4.1.0
+Pillow==13.0.0

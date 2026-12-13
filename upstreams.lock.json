@@ -220,5 +220,13 @@
     "report": "experiments/offline-inference/README.md",
     "status": "smolvla_and_act_recorded_observation_inference_passed",
     "scope": "No hardware actuation, task success evaluation, closed-loop simulation, training or PLA validation."
+  },
+  "orca_sts_integration": {
+    "date": "2026-12-13",
+    "entry": "experiments/orca-openarm",
+    "sources_lock": "experiments/orca-openarm/sources.lock.json",
+    "fork": "https://github.com/Jeffaaay/orca-hand-sim2real",
+    "status": "six right-arm/right-hand rigid-body simulation cases executed; note count passes, timing fails; adapter CAD concept only",
+    "hardware_unvalidated": true
   }
 }

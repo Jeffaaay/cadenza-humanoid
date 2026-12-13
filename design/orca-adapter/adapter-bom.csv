@@ -1,0 +1,10 @@
+﻿item,qty,material_or_size,status
+01_arm_flange_CONCEPT,1,aluminium,concept
+02_hand_carrier_INTERFACE_PENDING,1,aluminium,concept
+03_cover_front_FIT_ONLY,1,printed_shell,concept
+04_cover_back_FIT_ONLY,1,printed_shell,concept
+Arm mounting screws,6,"M3, length TBD",confirm existing threaded interface
+Carrier mounting screws,4,"M4, length TBD",new internal adapter interface
+Cover screws,4,"M2.5, length TBD",new internal adapter interface
+Hand mounting blocks/fasteners,4,TBD after cage measurement,not designed
+Cable strain relief,1,TBD after connector choice,not designed

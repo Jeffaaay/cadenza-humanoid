@@ -39,3 +39,7 @@
 - [离线模型推理](experiments/offline-inference/README.md)
 
 原技术结果在对应文件和版本历史中保留，本次没有重算结构或改写原始实验数据。公开文档不重复发布私人订单、收货、采购来源或会话链接；这些不是仿真实验入口的依赖。
+
+## ORCA STS 候选集成 — 2026-12-13
+
+社区仓库已完整 fork 到 [Jeffaaay/orca-hand-sim2real](https://github.com/Jeffaaay/orca-hand-sim2real)。[右手联合仿真](experiments/orca-openarm/README.md)与[短转接件概念](design/orca-adapter/README.md)已保存。转接件为金属座、独立托板和两片外罩；已有 STEP/STL 和自身几何检查，手侧孔位/定位/工具空间仍未冻结。整手和转接质量按假设纳入仿真，没有装配、加工、采购或实机运动。
