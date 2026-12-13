@@ -49,7 +49,7 @@ python audit_interfaces.py --arm-step PATH_TO_OpenArm_2.0.STEP --cage-stl PATH_T
 python audit.py --model build --baseline results/nominal.json --out runs/audit.json
 ```
 
-当前两个入口都应返回非零状态。机械输出见 [verification-results.json](verification-results.json)，仿真复核见 [verification-simulation.json](../../experiments/orca-openarm/results/verification-simulation.json)。它们是失败诊断，不能靠降低标准使其通过。新增加的额定力矩筛查独立记录，不修改最初六工况的既定判定。
+当前两个入口都应返回非零状态。机械输出见 [verification-results.json](https://github.com/Jeffaaay/cadenza-humanoid/blob/orca-sts-openarm/design/orca-adapter/verification-results.json)，仿真复核见 [verification-simulation.json](../../experiments/orca-openarm/results/verification-simulation.json)。它们是失败诊断，不能靠降低标准使其通过。新增加的额定力矩筛查独立记录，不修改最初六工况的既定判定。
 
 ## 来源
 
@@ -60,4 +60,4 @@ python audit.py --model build --baseline results/nominal.json --out runs/audit.j
 - [官方 ORCA v1 装配 STEP](https://github.com/orcahand/orcahand_hardware/blob/0ce26465a4f67c8ab3391cf157853ac24b1fb9c1/orca_v1/ORCA_Assembly/ORCA_v1.step)：作为原版对照，不能证明 STS 改版组装位置相同。
 - [飞特 ST-3215-C018 官方型号页](https://ftservo.github.io/ftservo-wiki/en/products/models/st-3215-c018/main/)：该子型号重量标称 55±1 g；不能据此确认用户已有舵机就是 C018，也不能把堵转力矩当连续工作力矩。
 
-来源版本和文件哈希另见 [verification-sources.json](verification-sources.json)。公开上游几何和机构仍属于原作者；本次是集成核对与失败诊断。
+来源版本和文件哈希另见 [verification-sources.json](https://github.com/Jeffaaay/cadenza-humanoid/blob/orca-sts-openarm/design/orca-adapter/verification-sources.json)。公开上游几何和机构仍属于原作者；本次是集成核对与失败诊断。
