@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-12",
+  "status": "source_reviewed_host_tests_only_not_simulation_validated",
+  "sources": {
+    "environment": {
+      "repository": "https://github.com/google-research/robopianist",
+      "commit": "0d9736c64eba5faafdf214ed7d38d648ffbd5c7f"
+    },
+    "rl": {
+      "repository": "https://github.com/kevinzakka/robopianist-rl",
+      "commit": "f3b62a91910eceef6d7133b876407e4c962dccbe"
+    },
+    "menagerie": {
+      "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+      "commit": "1afc8be64233dcfe943b2fe0c505ec1e87a0a13e"
+    }
+  },
+  "task": {
+    "environment_name": "RoboPianist-debug-TwinkleTwinkleRousseau-v0",
+    "n_steps_lookahead": 10,
+    "control_timestep": 0.05,
+    "trim_silence": true,
+    "gravity_compensation": true,
+    "reduced_action_space": true,
+    "primitive_fingertip_collisions": true,
+    "action_reward_observation": true,
+    "wrong_press_termination": false,
+    "disable_fingering_reward": false,
+    "disable_forearm_reward": false,
+    "disable_colorization": false,
+    "disable_hand_collisions": false,
+    "stretch_factor": 1,
+    "shift_factor": 0,
+    "frame_stack": 1,
+    "clip": true,
+    "camera_id": "piano/back",
+    "eval_episodes": 1,
+    "record_every": 1,
+    "record_resolution": [
+      480,
+      640
+    ]
+  },
+  "learner": {
+    "seed": 42,
+    "max_steps": 5000000,
+    "warmstart_steps": 5000,
+    "batch_size": 256,
+    "replay_capacity": 1000000,
+    "discount": 0.8,
+    "log_interval": 1000,
+    "eval_interval": 10000,
+    "checkpoint_interval": 100000
+  },
+  "agent": {
+    "num_qs": 2,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "temp_lr": 0.0003,
+    "hidden_dims": [
+      256,
+      256,
+      256
+    ],
+    "activation": "gelu",
+    "critic_dropout_rate": 0.01,
+    "critic_layer_norm": true,
+    "tau": 0.005,
+    "init_temperature": 1,
+    "target_entropy": null,
+    "num_min_qs": null,
+    "backup_entropy": true
+  },
+  "profiles": {
+    "baseline": {},
+    "smoke": {
+      "max_steps": 6000,
+      "replay_capacity": 10000,
+      "eval_interval": 6000,
+      "checkpoint_interval": 6000
+    }
+  },
+  "environment_variables": {
+    "WANDB_MODE": "disabled",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+  },
+  "differences_from_paper": {
+    "discount": "run.sh 0.8; paper appendix 0.99; paper ablation 0.84–0.92",
+    "activation": "pinned SACConfig GELU; paper appendix ReLU",
+    "physics": "pinned environment 0.005 s (200 Hz); paper describes PD at 500 Hz",
+    "rewards": "pinned code includes sustain and forearm rewards; missing fingering uses OT reward",
+    "body": "Shadow Hand with forearm sliders; no OpenArm/custom-hand integration"
+  },
+  "runtime_adaptations": [
+    "optional custom MIDI path",
+    "separate train/eval timesteps",
+    "local metrics and retained videos",
+    "agent checkpoints (not exact training resume)",
+    "default dry-run and source checks",
+    "independent dataclass defaults for Python 3.11+"
+  ],
+  "dependency_status": "upstream requirements are not fully pinned; record pip freeze on first actual run"
+}

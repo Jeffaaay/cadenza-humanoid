@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_date": "2026-10-22",
-  "purpose": "Source snapshots for a bimanual OpenArm with purchased motors, PLA-first custom structures and a fixed upper-body first phase for VLA/learning-model experiments; lower body and mobile base deferred. checked_date retains the original source audit date; the 2026-11-19 material review records new local-file inspection without claiming all upstream sources were re-audited. Hardware/software/model compatibility and real-robot validation remain incomplete.",
+  "purpose": "Piano-first OpenArm fixed upper body with custom dexterous hands and original shell. Call of Silence first, then a defined Attack on Titan piano repertoire. Historical hardware/material evidence retained; source inspection is not compatibility or training validation.",
   "sources": [
     {
       "name": "openarm_hardware",
@@ -98,7 +98,7 @@
         "README.md",
         "BOM.md"
       ],
-      "state": "bimanual_leader_candidate_requires_16_reference_servos; 12_purchased_SER0069_have_different_vendor_ratio; count_availability_reuse_and_8_per_side_16_combined_mapping_unverified; no_hardware_acceptance"
+      "state": "historical_teleoperation_reference; physical compatibility and channel mapping unverified; not a prerequisite for piano simulation"
     },
     {
       "name": "folding_final",
@@ -144,6 +144,53 @@
       "commit": "dfde81fa54352deb8fc6c1e61d05a8b5264ab0e5",
       "report_url": "https://lerobot-robot-folding.hf.space/",
       "state": "live_report_read; space_revision_recorded_from_API; no_claim_that_rendered_page_was_built_from_this_exact_revision"
+    },
+    {
+      "name": "robopianist_environment",
+      "repository": "https://github.com/google-research/robopianist",
+      "commit": "0d9736c64eba5faafdf214ed7d38d648ffbd5c7f",
+      "checked_date": "2026-12-12",
+      "license": "Apache-2.0 code; separate model/soundfont/MIDI provenance",
+      "inspected_paths": [
+        "README.md",
+        "setup.py",
+        "scripts/install_deps.sh",
+        "robopianist/suite/__init__.py",
+        "robopianist/suite/tasks/base.py",
+        "robopianist/suite/tasks/piano_with_shadow_hands.py"
+      ],
+      "state": "source_reviewed_not_installed_or_simulation_validated"
+    },
+    {
+      "name": "robopianist_rl",
+      "repository": "https://github.com/kevinzakka/robopianist-rl",
+      "commit": "f3b62a91910eceef6d7133b876407e4c962dccbe",
+      "checked_date": "2026-12-12",
+      "license": "Apache-2.0",
+      "inspected_paths": [
+        "run.sh",
+        "train.py",
+        "sac.py",
+        "replay.py",
+        "requirements.txt"
+      ],
+      "state": "source_reviewed_host_loop_tests_passed_not_rl_trained",
+      "local_entry": "experiments/robopianist",
+      "adaptations": [
+        "optional custom MIDI path",
+        "separate train/eval timesteps",
+        "local metrics and retained videos",
+        "agent checkpoints (not exact training resume)",
+        "default dry-run and source checks",
+        "independent dataclass defaults for Python 3.11+"
+      ]
+    },
+    {
+      "name": "robopianist_shadow_hand_asset",
+      "repository": "https://github.com/google-deepmind/mujoco_menagerie",
+      "commit": "1afc8be64233dcfe943b2fe0c505ec1e87a0a13e",
+      "checked_date": "2026-12-12",
+      "state": "pin_read_from_environment_install_script_not_downloaded_or_tested"
     }
   ],
   "documentation": [
@@ -157,18 +204,16 @@
     "https://docs.arducam.com/Raspberry-Pi-Camera/Native-camera/12MP-IMX708/"
   ],
   "unresolved": [
-    "Bimanual OpenArm with purchased motors unchanged, PLA-first links/interfaces/shoulders/torso/wheel frame. Actual motor inventory, revisions, power, stops, cables, standard hardware, wheel system, battery and budget remain to be verified.",
-    "No validated PLA manufacturing CAD, structural/thermal/creep/fatigue results, motion baseline or wheel stability result. Initial metal recommendations are historical alternatives, not current procurement requirements.",
-    "Two reference Minis need 16 C046 servos at 1:147; 12 purchased SER0069 at 1:345 cannot establish either full quantity or reuse compatibility. Do not count Feetech servos as Damiao actuators.",
-    "Reference +5 cm links and jaw_normal are optional reference modifications; compatibility with 2.0 and the new PLA geometry is unverified.",
-    "B0495 is AR0234; folding reference uses a wide-angle fixed-focus IMX708 candidate. D405 reuse requires actual view and capture tests; it is not automatically equivalent to checkpoint inputs.",
-    "Validate per-side eight-position and combined sixteen-position field order, units, signs, J6/J7 remapping, gripper conversion, cameras, timing and processor statistics. Equal action dimension does not establish policy compatibility.",
-    "KER CAD/BOM exist but end-to-end reproduction remains unverified. Motor firmware, CAN hardware, host control and collection stack still need matched checks.",
-    "NCT is the user-provided application term and remains undefined; do not silently rename it ACT.",
-    "New geometry, attachment details, mass/center of gravity, shoulder width, collision clearance and thermal effects remain unvalidated; do not inherit the prior extra 85 mm shoulder offset per side."
+    "New project name undecided; retain current repository name.",
+    "Call of Silence piano arrangement, MIDI/NoteSequence, fingering, tempo and full Attack on Titan repertoire scope not frozen.",
+    "Python/JAX/CUDA and environment dependency combination not validated; source commits are not a complete reproducible runtime lock.",
+    "Custom hand geometry, actuators, dimensions, fingering mapping and wrist interface undefined; no direct Shadow Hand weight transfer.",
+    "OpenArm structure, calibration, shell mass/collisions and real piano response remain unvalidated.",
+    "Existing material screen failures and structural limits remain; piano simulation does not validate rigidity or manufacturing.",
+    "Local checkpoints are not exact-resume snapshots; JAX/Flax serialization and playback still require a real runtime smoke."
   ],
-  "project_scope_updated_date": "2026-11-19",
-  "current_phase": "Fixed bimanual upper body first. Recorded-observation SmolVLA and ACT inference measured on 2026-11-19; see offline_inference. Closed-loop tasks and PLA structure/control validation remain incomplete.",
+  "project_scope_updated_date": "2026-12-12",
+  "current_phase": "P0: pinned RoboPianist entry and host tests prepared; environment installation, MuJoCo/JAX simulation/training and custom song preparation not performed. Existing OpenArm hardware and offline-inference evidence remains unchanged.",
   "offline_inference": {
     "measured_date": "2026-11-19",
     "source_lock": "experiments/offline-inference/sources.lock.json",
