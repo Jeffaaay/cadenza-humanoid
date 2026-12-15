@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从试按到校准，跟着机器人算一次</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#142f45;font:16px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:910px;margin:auto;padding:24px 24px 55px}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row{justify-content:space-between}h1,h2{line-height:1.35}h1{font-size:clamp(24px,4vw,35px);margin:19px 0 9px}h2{font-size:20px;margin:0 0 12px}
+a,small,.g{color:#006653}small{font-weight:bold;letter-spacing:.04em}p{margin:8px 0}.card{margin:16px 0;padding:20px 24px;background:white;border:1px solid #dce5e4;border-radius:16px}
+button{font:inherit;font-size:14px;color:inherit;background:white;border:1px solid #afbec7;padding:7px 13px;border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:#152f47;color:white;border-color:#152f47}button:focus-visible{outline:3px solid #ec9d26;outline-offset:2px}
+nav{padding:9px 0}table{width:100%;text-align:right;border-collapse:collapse;font-size:15px}td,th{padding:7px;border-bottom:1px solid #e4eaea}th{font-weight:normal;color:#4b6172;font-size:14px}th:first-child,td:first-child{text-align:left}
+.plot{width:34%}.track{display:block;position:relative;height:15px;background:linear-gradient(to right,#f2f6f6 49.65%,#8096a3 49.65%,#8096a3 50.35%,#f2f6f6 50.35%)}.track i{position:absolute;top:3px;height:9px;border-radius:3px}.hint,details,footer{font-size:14px;color:#476173}summary{color:#006653;cursor:pointer;font-weight:bold}.call{padding:11px 14px;background:#e5f3ed;border-radius:9px;margin-top:12px}.red{color:#ac3b24}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.grid div{padding:12px;background:#f1f5f6;border-radius:9px;font-size:14px}.grid b{display:block;font-size:25px}footer{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:610px){main{padding:15px 11px 30px}.card{padding:15px 11px}button{padding:6px 9px;font-size:13px}nav{gap:5px}td,th{padding:5px 3px;font-size:13px}.plot{width:21%}body{font-size:15px}h2{font-size:18px}.grid div{padding:8px;font-size:13px}.grid b{font-size:20px}}
+</style></head>
+<body><main>
+<header><small>OPENARM × ORCA STS　/　仿真教学</small><nav><button data-c="0">#12　改善</button><button data-c="1">#19　反例</button></nav></header>
+<h1 id="head"></h1>
+<p>先试两个 E，再弹双手和弦。两次试按都只动左右中指。第一次用普通指令，第二次改用和弦的中指指令，开始更早、动作幅度更大、持续更久。</p>
+<div class="card">
+<div class="row"><h2>①　换个假设，看看时间差</h2><nav><button data-h="0">左手</button><button data-h="1">右手</button></nav></div>
+<p>先假设琴的位置已知。查表看这个位置下手指应该何时落下、何时松开，再用试按读数减去查表值。</p>
+<nav><button data-p="0">琴没挪</button><button data-p="1">只用第二次推算的琴位</button><button data-p="2">两次合算的琴位</button></nav>
+<p id="where" class="hint"></p>
+<table><thead><tr><th>试按</th><th>读数</th><th>查表值</th><th>相减</th><th class="plot">←早　晚→</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint">单位均为毫秒。读数和查表值都相对于各自的计划时刻。负数表示比计划早。条形越整齐，同一个时间偏差就越能解释这四次读数。</p>
+<div class="call" id="calc" aria-live="polite"></div>
+<details><summary>为什么可以取平均？</summary><p>模型假设同一只手的发令偏差会同样影响两种动作的按下和松开。在给定琴位下，让四个差值与同一个数的距离平方和最小，这个数恰好就是平均值。两手各取一个平均值。对每个候选琴位再看两只手各自四个差值减去平均值后还剩多少。</p>
+<p>先在 35 个位置分别测试两种按法，得到 70 条标定记录。再用相邻值估算中间位置，共比较 9,801 个候选。最终按两手剩余误差的平方和选择，再加很小的位置惩罚。页面只展示三个候选的时间计算，第二个选项把只凭第二次得到的位置也用两次数据重新检查。</p></details>
+</div>
+<div class="card"><h2>②　让两只手真的在仿真里弹一次</h2><p id="correct"></p><div class="grid" id="gaps"></div>
+<p id="why"></p><p class="hint">上方切换候选只改变手算示例。本节始终显示每种方法已保存的完整演奏结果。看三拍中六个音最不同步的那一拍，原门槛为 20 毫秒。另检查错漏音、释放和起音误差。</p>
+<details><summary>揭晓模拟器实际设置了什么</summary><p id="truth"></p></details></div>
+<div class="card"><h2>③　从单个案例回到论文</h2><p>换一个按法多提供了什么信息？在同样试两次的 160 组模拟中，重复和弦按法通过 135 组，换按法通过 156 组。精简标定表后，离线试按从 70 次降到 30 次，仍通过 152 组。</p>
+<p>原位和弦已调好。这里测的是换了相对位置和指令时序还能否恢复演奏。换琴键弹簧后会失效，尚未验证真实手、陌生乐曲或强化学习策略。</p></div>
+<footer><a href="README.md">看另一组 48 毫秒的反例</a><a href="retrospect.html">查看全部 160 组</a><a href="probes.csv">试按读数</a></footer>
+</main>
+<script>
+const D=[{"i":12,"observed":[[46.0,-58.0,-75.0,-15.0],[38.0,-71.0,-61.0,-29.0]],"candidates":[{"p":[0.0,0.0],"expected":[[0.0,-40.0,-94.0,2.0],[0.0,-40.0,-94.0,6.0]],"delta":[[46.0,-18.0,19.0,-17.0],[38.0,-31.0,33.0,-35.0]],"avg":[7.5,1.25],"rms":30.777},{"p":[3.0,-1.5],"expected":[[32.5,-68.5,-85.5,-26.0],[74.0,-69.0,-51.0,-18.5]],"delta":[[13.5,10.5,10.5,11.0],[-36.0,-2.0,-10.0,-10.5]],"avg":[11.375,-14.625],"rms":9.089},{"p":[1.4,-1.55],"expected":[[33.75,-69.35,-84.75,-26.9],[42.94,-69.9,-60.28,-21.25]],"delta":[[12.25,11.35,9.75,11.9],[-4.94,-1.1,-0.72,-7.75]],"avg":[11.3125,-3.6275],"rms":2.157}],"act":[1.4,-1.55,11.0,-4.0],"truth":[0.969,-1.61,12.0,0.0],"gaps":[171,38,12,11]},{"i":19,"observed":[[42.0,-14.0,-62.0,29.0],[60.0,-27.0,-44.0,21.0]],"candidates":[{"p":[0.0,0.0],"expected":[[0.0,-40.0,-94.0,2.0],[0.0,-40.0,-94.0,6.0]],"delta":[[42.0,26.0,32.0,27.0],[60.0,13.0,50.0,15.0]],"avg":[31.75,34.5],"rms":15.386},{"p":[2.4,-0.55],"expected":[[11.0,-51.0,-100.2,-8.45],[41.38,-50.55,-65.44,-0.23]],"delta":[[31.0,37.0,38.2,37.45],[18.62,23.55,21.44,21.23]],"avg":[35.9125,21.21],"rms":2.376},{"p":[2.6,-0.45],"expected":[[9.0,-49.0,-101.8,-6.55],[40.03,-48.45,-64.54,0.62]],"delta":[[33.0,35.0,39.8,35.55],[19.97,21.45,20.54,20.38]],"avg":[35.8375,20.585],"rms":1.793}],"act":[2.6,-0.45,36.0,21.0],"truth":[1.972,-0.445,37.0,22.0],"gaps":[14,16,26,23]}],$=id=>document.getElementById(id),states={c:0,h:0,p:2};
+const signed=x=>(x>0?'+':'')+Number(x.toFixed(2)),when=x=>(x<0?'推迟':'提前')+Math.abs(x)+' 毫秒';
+function view(){
+ const {c,h,p}=states,r=D[c],v=r.candidates[p],a=r.act;
+ for(let k of ['c','h','p'])document.querySelectorAll('[data-'+k+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[k]===states[k])));
+ $('head').textContent=c?'算得更像，怎么反而弹得更差？':'明明晚了 46 毫秒，为什么只提前 11 毫秒？';
+ $('where').textContent='假设横向偏移 '+signed(v.p[0])+' mm，高度偏移 '+signed(v.p[1])+' mm。';
+ $('rows').innerHTML=['普通按下','普通松开','和弦按下','和弦松开'].map((s,j)=>{
+ const d=v.delta[h][j],l=Math.min(50,50+d*.95),col=d<0?'#427aab':'#028269';
+ return '<tr><td>'+s+'</td><td>'+signed(r.observed[h][j])+'</td><td>'+signed(v.expected[h][j])+'</td><td><b>'+signed(d)+'</b></td><td class="plot"><span class="track"><i style="background:'+col+';left:'+l+'%;width:'+Math.abs(d)*.95+'%"></i></span></td></tr>';
+ }).join('');
+ $('calc').innerHTML='<b>这只手的四项平均为 '+signed(v.avg[h])+' 毫秒。</b> '+(p===2?'合并两手的结果，算法选择了这个位置。':'两手合起来看，这个位置还解释不了所有读数。')+'扣掉各自的平均值，两手剩余误差的均方根为 '+v.rms.toFixed(2)+' 毫秒。';
+ $('correct').textContent='两次合算后，程序把双腕目标沿横向移动 '+a[0]+' mm、降低 '+Math.abs(a[1])+' mm。左手发令'+when(a[2])+'，右手'+when(a[3])+'。';
+ $('gaps').innerHTML=['仅和弦按法','重复和弦按法','两种各一次'].map((t,j)=>'<div>'+t+'<b class="'+(r.gaps[j]>20?'red':'g')+'">'+r.gaps[j]+' ms</b></div>').join('');
+ $('why').textContent=c?'两次合算把横移估为 2.6 mm，单次估为 2.4 mm，真实值是 1.972 mm。更符合试按读数，也可能导致后面的任务失败。':'只用第二次推算，横移估成了 3 mm。加上第一次后估成 1.4 mm，更接近模拟器设置的 0.969 mm。两种方法都按中了全部 18 个音。';
+ $('truth').textContent='横向 '+r.truth[0]+' mm，高度 '+r.truth[1]+' mm，左手指令延后 '+r.truth[2]+' 毫秒，右手延后 '+r.truth[3]+' 毫秒。程序估计时不知道这四个数。对照可以看出，弹过关也可能估错某一项。';
+}
+for(let k of ['c','h','p'])document.querySelectorAll('[data-'+k+']').forEach(b=>b.onclick=()=>{states[k]=+b.dataset[k];if(k==='c'){states.p=2;states.h=0}view()});view();
+</script></body></html>

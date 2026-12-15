@@ -6,10 +6,14 @@
 
 ## 当前进度与下一步
 
+**2026-12-15 论文选题已确定**　[机器人弹晚了，该提前发令、挪手，还是重新标定？](experiments/two-probe-calibration/README.md) 先用两次中指试按，检验能否恢复双手三拍和弦。相同的 160 组仿真中，换按法通过 156 组，重复同一种按法通过 135 组。换了琴键回弹，旧表可能失效。下一轮重点查何时应重标，以及同等总耗时下能否保留收益。
+
+[实验反例和失败记录](experiments/two-probe-calibration/LESSONS.md) · [采购与装配核对](BUILD.md#sts-parts) · [逐组评分](experiments/two-probe-calibration/scores.csv)
+
 - 已有：OpenArm CAD/材料评估、部件机械筛查、SmolVLA/ACT 离线推理记录。
 - 本次新增：[ORCA STS + OpenArm 右手集成](experiments/orca-openarm/README.md)，已跑 6 个 MuJoCo 工况；C4 计数 5/5，起音时序失败。另有 [转接件概念 CAD](design/orca-adapter/README.md)；[追加复核](design/orca-adapter/VERIFICATION.md)发现原夹爪干涉和腕部额定力矩超限，当前不能用于制造。
 - 基准入口：[RoboPianist 基准入口](experiments/robopianist/README.md)，含固定上游版本、机器可读配置、默认预览的启动器、运行记录与 checkpoint 保存、主机层行为测试。
-- 尚未完成：RoboPianist 环境安装与 RL 训练、自己的 MIDI/指法准备、自研手定型、双手 OpenArm 联合演奏、实体装配验收、真实钢琴演奏。
+- 待完成的工作包括 RoboPianist 环境安装与 RL 训练、自己的 MIDI/指法准备、自研手定型、双手完整首曲、实体装配验收与真实钢琴演奏。
 - 下一步软件实验：按基准入口准备独立 Linux/WSL2 或 macOS 环境，验证依赖，跑短程 smoke，再完成原版 Twinkle Twinkle 基准。短程 smoke 只检验流程，不代表学会弹琴。
 - 下一首曲目：《Call of Silence》的具体钢琴改编版本、MIDI、段落、速度、指法与踏板信息尚未冻结。未提供曲谱不能记成已训练。
 
@@ -28,7 +32,7 @@ OpenArm 提供机械臂与上半身基础，自研灵巧手承担按键，原创
 | P0 原版基准 | 固定版本与配置；短程流程验证；完整示例训练、checkpoint、视频与逐次评价 | 入口已保存，实际仿真与训练未执行 |
 | P1 首曲仿真 | 冻结《Call of Silence》钢琴版本、MIDI/指法/速度；先片段后整曲，记录错音、漏音、时序 | 曲谱与实验未准备完成 |
 | P2 自研手 | 定义可制造/可控制的手模型与腕部接口；音阶、和弦、重复击键与首曲片段 | STS 候选已建模，腕部 CAD 为概念；制造未验证 |
-| P3 OpenArm 联合仿真 | 手臂与手联合模型、琴台布局、质量/惯量/限位/碰撞；双手跨键与完整首曲 | 右臂/右手诊断已执行；双手及歌曲未执行 |
+| P3 OpenArm 联合仿真 | 手臂与手联合模型、琴台布局、质量/惯量/限位/碰撞；双手跨键与完整首曲 | 已跑右手诊断、双手固定和弦校准与短任务，完整首曲尚未验证 |
 | P4 真实演奏 | 从单键到片段、整曲；同步记录命令、关节反馈、实际 MIDI/音符与视频 | 平台未验收，未执行 |
 | P5 曲库与外观 | 安装原创外壳后复测；逐曲登记完整演奏结果，再评估统一模型 | 长期目标 |
 

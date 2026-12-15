@@ -45,3 +45,17 @@
 社区仓库已完整 fork 到 [Jeffaaay/orca-hand-sim2real](https://github.com/Jeffaaay/orca-hand-sim2real)。[右手联合仿真](experiments/orca-openarm/README.md)与[短转接件概念](design/orca-adapter/README.md)已保存。转接件为金属座、独立托板和两片外罩；已有 STEP/STL 和自身几何检查，手侧孔位/定位/工具空间仍未冻结。整手和转接质量按假设纳入仿真，没有装配、加工、采购或实机运动。
 
 追加完整 CAD 复核发现：PCD 50 孔已由原夹爪 M3×8 螺钉占用；当前转接件与保留的齿轮、轴及外罩干涉。手侧装配变换、固定、工具空间与线束尚未验证。详见 [全项复核](design/orca-adapter/VERIFICATION.md)，当前不应加工。
+
+<a id="sts-parts"></a>
+## 采购、选型与装配复盘 · 2026-12-15
+
+这份核对表对应[双臂校准实验](experiments/two-probe-calibration/README.md)。研究使用 STS 社区版 B 的仿真模型。硬件方案仍待选型。这里没有订单、到货或实测验收记录。
+
+| 容易踩的坑 | 已知依据 | 下单或加工前要核对 |
+|---|---|---|
+| 把单只手的清单当成双臂总预算 | [上游 20 项 BOM](https://github.com/George121380/orca-hand-sim2real/blob/b687ecac86d081108755eb187325daaffbae7bf0/hardware/bom.csv) 合计约 2,229 元，其中单只右手 17 个 12 V STS3215 约 1,800 元，手指 16 个、腕部 1 个 | 价格是上游估算。另列打印件、定制支架、机械臂、键盘和独立测量设备。确定哪些工具和电源能共用后再估双手成本 |
+| 混用官方 v1、v2 与社区 STS 的零件 | 官方 v1 列 GT2 140，STS 列 2GT 138 × 6 mm，136 mm 仅作备选。电机架、腕座、棘轮和出线孔有差异 | 按版本核对舵机、带宽和长度、支架和出线方向。v2 的两种电机架也分别核对 |
+| 一次装完才发现地址冲突，重装后套用旧标定 | [硬件说明](https://github.com/George121380/orca-hand-sim2real/blob/b687ecac86d081108755eb187325daaffbae7bf0/hardware/README.zh-CN.md) 采用 1 Mbps 半双工 TTL，新舵机默认 ID 1 | 分别设置编号，按[映射表](https://github.com/George121380/orca-hand-sim2real/blob/b687ecac86d081108755eb187325daaffbae7bf0/hardware/servo_map.csv) 核线。重装后复查腱绳张力，重测行程和零位 |
+| 把可显示的概念件当成可安装成品 | 前述旧右手转接件存在夹爪干涉。另一个 STS B 概念的 J7 至腕轴约 269.9 mm，两片电机架仍缺两端固定结构 | 两种方案单列。复核左手镜像、线束、工具空间、调绳可达性、固定和全行程间隙。仿真镜像不能代替实物装配 |
+| 用模型重量和峰值判断连续负载余量 | B 版每侧估算新加约 1.85 kg，计入原末端惯量后 J7 下游约 2.38 kg。早先双手反向音阶仿真 J4 峰值 8.933 N·m，项目额定参考 9 N·m | 先称整套重量、测重心并复核摆位。该峰值来自另一项仿真，尚无连续运行温升或实测负载证据 |
+| 只看手指命令就判断琴键响应 | 回弹变化后，手指动作拟合良好也可能演奏失败 | 先确认能独立记录键程、触发与释放时刻、回弹变化，并同步命令时钟。保留每次重装的测量和耗时 |
