@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-15",
+  "source": {
+    "sts": {
+      "url": "https://github.com/Jeffaaay/orca-hand-sim2real.git",
+      "upstream": "https://github.com/George121380/orca-hand-sim2real",
+      "commit": "b687ecac86d081108755eb187325daaffbae7bf0",
+      "scope": "Previous B study for visual comparison and proxy dynamics only. No STS meshes or STS joint mapping in the v2 scene."
+    },
+    "orca": {
+      "url": "https://github.com/orcahand/orcahand_description.git",
+      "commit": "b9b349a21ee0238c62b6cf92ae7597027867adf8",
+      "scope": "ORCA v2 right and left MJCF, independent assets and hand joints. Mass rescaled in main runs."
+    },
+    "openarm": {
+      "url": "https://github.com/enactic/openarm_mujoco.git",
+      "commit": "e7deadedb4efab16f7ae9dae0261bcefc726ae6e",
+      "scope": "2.0 right model and mirrored arm. Project J7 connection concept."
+    },
+    "piano_reference": {
+      "url": "https://github.com/google-research/robopianist",
+      "commit": "0d9736c64eba5faafdf214ed7d38d648ffbd5c7f",
+      "scope": "key dimensions and passive spring parameters only"
+    }
+  },
+  "orca_inputs": {
+    "orca-fusion/raised/orca-v2-piano/scene.xml": "d261b38387951d0636af4f76db2056f4a36958edc4ca7a3d589841ccb5dffde8",
+    "orca-fusion/raised/orca-v2-piano/controller.json": "063543648cb5a9ed0ebcfd453fc303cc3d7cff6d3d269c39c2bc781530214cdd",
+    "orca-fusion/raised/orca-v2-piano/actuators.json": "3cbedfd8dcb6433bad566ce1cfa65d284b5d22fab8c6d237205b44f6d11b72a9",
+    "piano-loop/stock/triad.json": "bf0d7d3bc09a24a7c5422690c11af09832797f72398a80e93422bf45049b5559",
+    "piano-loop/stock/triad.npz": "2ca8078224466d02dce3fce3c76ca6c30370c0bb86c34b14792ad7b088f10090",
+    "piano-loop/stock/rep200.json": "5de8107f67bb0ae4feb60ce860aca70600d2fa97252b3567f715c73ea5b4a052",
+    "piano-loop/stock/rep200.npz": "46013ab04836844384abcd53c2e609000adb6c01701f6b74dc7bcc34e79b8e7c",
+    "piano-loop/final/twinkle.json": "762d36bdfc362f12e9505e5f42d1a294f0dcebf2ef5ed1a65f10c4bff6732459",
+    "piano-loop/final/twinkle.npz": "5d985ec21151540516889b83d3353a5e4d604fade85fa58c4692c24eb09d1442",
+    "piano-loop/final/black2.json": "2dc3f1e861e92624a10ffced15b8757c5222238ed80e5d2ab24f31713dba1313",
+    "piano-loop/final/black2.npz": "1ec95fe7bfca8c8252cdd966c3956b27711465077b32568711147cfb0dff1983",
+    "piano-loop/twinkle/target.npy": "91e75be07980415aa240aeca13577f03448c0aa2c86057731350922bd2ad9d98"
+  },
+  "shadow_inputs": {
+    "shadow-cause/both.xml": "ee519568ce1a0d260bc7293582891e5fcce027996f7d432c5242b252c2e855b1",
+    "shadow-cause/both.mjb": "0e71a26a9ad4fcc7e0f225db546053254197ccbf5d73faf8d22c0b6f0a5771ea",
+    "shadow-piano/twinkle_twinkle_actions.npy": "9de3b76e028ce96c420ef30afa10ddcd156b80d91c70e2348049109501cc8ff1",
+    "shadow-piano/official.npz": "62b60ba55f7db066567380370fe4ce700f294ff3bbf2a937ac74e09f055f5deb",
+    "shadow-piano/logs/ms1_triad.npz": "701a075b1e5a1dfee781332808d39c5c80d5a380eba9d3f95a21e9f2e0c5aee6",
+    "shadow-piano/logs/ms1_ode.npz": "bb2af9f0f32681984ddbb4d05430e0bcd4ce6d834e7ab4326cf1718f757fbd57"
+  },
+  "prior_review": {
+    "records": 461,
+    "distinct": 375,
+    "counts": {
+      "音符或时序未过": 99,
+      "音符与时序通过": 274,
+      "负对照": 2
+    },
+    "duplicates": 86,
+    "groups": {
+      "小星星六轮": {
+        "音符或时序未过": 23,
+        "音符与时序通过": 12
+      },
+      "控制与路径": {
+        "音符与时序通过": 51,
+        "音符或时序未过": 17,
+        "负对照": 1
+      },
+      "手腕复奏": {
+        "音符或时序未过": 32,
+        "音符与时序通过": 73,
+        "负对照": 1
+      },
+      "换曲": {
+        "音符或时序未过": 1,
+        "音符与时序通过": 1
+      },
+      "驱动与采样": {
+        "音符或时序未过": 18,
+        "音符与时序通过": 47
+      },
+      "独立闭环复测": {
+        "音符与时序通过": 90,
+        "音符或时序未过": 8
+      }
+    },
+    "positive": 373,
+    "archive_result": {
+      "音符或时序未过": 99,
+      "有非琴键接触": 4,
+      "达标": 270
+    }
+  },
+  "published_sha256": {
+    "orca.csv": "48e5e5f6d774e5a44a995697c5ac206de4dcb9cef03ea76b672fe6a18924c724",
+    "shadow.csv": "43bc55b040fcb1bedc486d1e5ff06aa508b8da581ae514ec746363260685808f",
+    "gravity.csv": "106a4dac25c70da4372d102e91f81ca431560626fb076d6869efadbf7e7dc358",
+    "layout.png": "8e1df27d2221c2fe278b8a04802db42a3e28bef649b95cf0a48201444f502fba"
+  }
+}

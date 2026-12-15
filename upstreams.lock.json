@@ -230,5 +230,18 @@
     "hardware_unvalidated": true,
     "verification": "All six summaries reproduced; nominal J7 exceeds 3 Nm rated torque; candidate adapter intersects retained gripper; no fabrication release",
     "verification_sources": "design/orca-adapter/verification-sources.json"
+  },
+  "arm_load_2026_12_15": {
+    "entry": "design/arm-load/README.md",
+    "sources_and_input_hashes": "design/arm-load/inputs.json",
+    "scope": "Piano integration study, separate from the earlier structural and STS models. Simulation only. No production fit or continuous-duty claim.",
+    "openarm_motor_table": "https://docs.openarm.dev/hardware/openarm-2.0/motor/",
+    "orca_mass_source": "https://www.orcahand.com/docs/orcahand-v2.1-base-datasheet.pdf",
+    "motor_revisions": {
+      "DM-J4340P-2EC V1.1": "https://www.damiaokeji.com/index.php?c=show&id=134",
+      "DM-J4340-2EC V1.1": "https://www.damiaokeji.com/index.php?c=show&id=135",
+      "DM-J4310-2EC V1.2": "https://www.damiaokeji.com/index.php?c=show&id=125",
+      "DM-J4310M-2EC": "https://www.damiaokeji.com/index.php?c=show&id=148"
+    }
   }
 }
