@@ -2,6 +2,8 @@
 
 方向更新：2026-12-12，用户已确认。当前主线为 OpenArm＋自研灵巧手＋原创外壳的钢琴演奏；首曲《Call of Silence》，长期目标为《进击的巨人》目标全曲库。旧故障研究保留为后续选项，不作为 P0–P4 的前置任务。
 
+两项机械研究共用[关节工况](hardware/arm-drive/loads.csv)和[单指基线](hardware/hand/benchmarks.csv)。新结构先复放相同动作，再单列重调后的结果。
+
 ## 可执行的原版基准
 
 [experiments/robopianist](experiments/robopianist/README.md) 保存固定源码版本、baseline/smoke 配置和本地运行适配器。方法来自 RoboPianist 的 DroQ/SAC、乐谱前瞻、指法/按键奖励与能耗约束。论文解析集中在[研究笔记](https://github.com/Jeffaaay/robotics-research-notes/tree/main/robopianist)。

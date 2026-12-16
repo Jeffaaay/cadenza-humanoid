@@ -1,10 +1,17 @@
-# Working on Cadenza Humanoid
+# Cadenza Pianist
 
-## Active direction — 2026-12-12
+## One integration line and two mechanical studies
 
-The user approved a piano-first project: OpenArm arms/fixed upper body, custom dexterous hands and an original shell; Call of Silence first, then a defined Attack on Titan piano repertoire. The new project name is undecided. Retain the current repository name until the user supplies one.
+Keep the current GitHub slug until an explicit remote rename. The goal is piano performance with OpenArm, custom hands and an original shell. The first complete target is Call of Silence. Keep P0–P5 in README.md, performance criteria in BASELINES.md, interfaces in BUILD.md and source pins in upstreams.lock.json. Preserve historical results and the optional fault-injection research. Lower body work remains deferred.
 
-Maintain P0–P5 in README.md, evaluation in BASELINES.md, hardware interfaces in BUILD.md and source pins in upstreams.lock.json. Pick-and-place, folding and fault-injection research are historical or optional follow-up, not prerequisites for the new piano goal. Lower body remains deferred.
+| Scope | Branch | Owned files |
+|---|---|---|
+| Arm actuators and transmissions | `research/arm-drive` | [hardware/arm-drive/](hardware/arm-drive/README.md) |
+| Compact hand mechanics and internal drives | `research/compact-hand` | [hardware/hand/](hardware/hand/README.md) |
+
+Read the relevant brief first. Use independent checkouts when working concurrently. Each study owns its own CAD, test scripts, measured parameters, results and failure notes. Keep the archived loads and benchmark rows immutable. Add candidate results alongside them. Work on a shared interface by proposing a change in the study directory, including units, origin, sign conventions and a test. Keep separate the STS calibration model, ORCA v2 arm assembly, and Shadow reference.
+
+Integration on `main` owns the root documents, source pins, shared models, simulation, training, evaluation and merge decisions. Change one subsystem at a time before testing both. Each handoff includes the base commit, changed files, reproduction command, test denominator, failures, unknowns and the next decision. Document proposed experiments separately from executed ones. Do not launch a second study from another study branch.
 
 ## Evidence and engineering contracts
 

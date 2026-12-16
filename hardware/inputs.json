@@ -1,0 +1,44 @@
+{
+  "source_models": "../design/arm-load/inputs.json",
+  "joint_run": "../design/arm-load/fairing/matched56.csv",
+  "joint_row": "base",
+  "pose_data_sha256": "b91ea0fc9b0fbc8b82080fb1d8e4136c388e2b8790d18a7d6a0d20b7d1c54c68",
+  "mesh_dimensions_mm": {
+    "B": [
+      126.01,
+      121.01,
+      203.0
+    ],
+    "ORCA_v2": [
+      93.25,
+      96.0,
+      156.8
+    ]
+  },
+  "archive_sha256": {
+    "fairing/torque/poses/movie_stock56.npy": "4bd1c6b26c481b834afd76aee3c7b222efe43203fdd9a91eb95c49f06a47b45d",
+    "fairing/torque/poses/tau_stock56.npy": "d91f976ff8acf4fb8f0f4495d6c0a11b9ca12d238a560f15285620e1aa363c32",
+    "pianist-check/orca.json": "f4fa119507ecb250061ea04899b1f55d7162c344d15fb661d8564000914fbfb5",
+    "pianist-check/orca_slow.json": "13a180f58432adf3d04db3f1d3026cd168798061aa9435e75d50be85f83231ef",
+    "pianist-check/orca_J45.json": "997ce6bf26907e1578154814f72069f4c0a5d4d9e9eaef2b476a3e09cada3adb",
+    "pianist-check/grieg.json": "3258d963deeebf89995a72d270c12ae045969d3b73cf0b04fc1563255b63163a",
+    "orca-size/comparison.json": "d3bbc2e65bbae1faae1d89a836a83d05059933ad380a67b58717d739aa9604f8",
+    "orca-fusion/README.md": "a97787a757281a97f9089d7e5cff3dc5ad424ab2e9793e84975021f0846fc251"
+  },
+  "results_commit": "621d851ad9d6e137df009d39dec52d25b4d68ab9",
+  "J7_to_wrist_mm": {
+    "ORCA_v2_recessed": 197.3,
+    "STS3215_B": 269.9
+  },
+  "reference_run": {
+    "time_step_s": 0.001,
+    "duration_s": 9.72,
+    "velocity": "gradient of qpos, 2-point centered difference, one-sided at boundaries",
+    "hand_test_cases": {
+      "orca": "fast",
+      "orca_slow": "slow, same commands",
+      "orca_J45": "fast with upgraded J4 and J5"
+    },
+    "hold": "slow_hold original plus four z offsets, retuned, separate from arm shell analysis"
+  }
+}

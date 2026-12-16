@@ -1,37 +1,29 @@
-# Cadenza Humanoid
+# Cadenza Pianist
 
-基于 Enactic OpenArm 的机器人钢琴演奏项目：OpenArm 双臂与固定上半身、自研灵巧手、原创外壳，以及可复现的仿真训练和实机评价。
+让 OpenArm 2.0 双臂配合灵巧手，在钢琴上按谱弹出准确的音高、时值、力度和连断。首个完整曲目选《Call of Silence》，之后再按编曲扩充《进击的巨人》曲库。当前是仿真研究阶段，首曲 MIDI、指法和踏板尚未确定。
 
-**方向更新：2026-12-12，用户已确认。** 以《Call of Silence》为首个完整曲目，最终覆盖《进击的巨人》的目标全曲库。项目新名称待定，现阶段沿用 Cadenza Humanoid 与当前仓库地址。钢琴和自研手已升为主目标；旧故障注入研究保留为后续可选课题，抓放与叠衣不再是弹琴研究的前置里程碑。
+[演奏基准](BASELINES.md) · [装配与标定](BUILD.md) · [协作约定](AGENTS.md) · [来源和版本](upstreams.lock.json)
 
-## 当前进度与下一步
+## 现在做什么
 
-[两次试按校准](experiments/two-probe-calibration/README.md)采用社区 STS 版仿真。换按法通过 156/160 组，重复同一个按法通过 135/160 组。琴键回弹变化后，旧标定表会失效。查看[失败记录](experiments/two-probe-calibration/LESSONS.md)及[硬件核对](BUILD.md#sts-parts)。
+主线负责从乐谱到触键的整机结果。两个机械研究方向并行，分别提交候选方案，由主线在同一组动作和琴键条件下验收。
 
-**2026-12-16 · 先让同一段琴弹得准、松得开，再决定换什么。** 下一轮暂用 OpenArm 2.0 原臂、ORCA v2 和 B 壳的质量模型。目标是双手按谱演奏《Call of Silence》。先在固定手位解决重复音与三音，再把换位接回双臂。
-
-| 顺序 | 做什么 | 根据什么决定下一步 |
+| 工作 | 先回答这个问题 | 第一份交付 |
 |---|---|---|
-| 现在并行 | 跑 Shadow 的 [6,000 步训练流程检查](experiments/robopianist/README.md)，同时[测一根手指和琴键](BUILD.md#finger-test) | 前者确认学习、评估和保存可用，后者约束手指速度、回差与触键时间。无需等外壳定型 |
-| 第一轮 ORCA | 同一响应模型、同一乐谱，比较重新调过的常规控制和只学小幅修正的 RL | 看新节奏、长重复音和未调过的片段是否更准。[实验与升级条件](BASELINES.md#piano-next) |
-| 扩展到双手 | 一组音内稳住手腕，跨键时才移动手臂。先复测 34 音，再接首曲选段 | 记录错音、起音、松键、同步、力度与关节余量。按实际失效位置决定改手还是改臂 |
+| [关节驱动器](hardware/arm-drive/README.md) | 谐波减速器能否在实际持载和换向中改善关节精度，代价多重？ | J4 现有驱动与候选关节的剖面、扭矩转速表和带载误差预算 |
+| [灵巧手小型化](hardware/hand/README.md) | 去掉独立舵机外壳，保留 16 路手指控制后能缩小多少？ | 两通道共架布局、净重与包络对比、单指回程和重复音验证 |
+| [主线验收](BASELINES.md#piano-next) | 慢响应的手重调控制后能否准时松键，RL 还能提升多少？ | 常规控制与小幅动作修正策略同条件对照，复测未调参的片段 |
 
-**为什么先保留原臂？** 同一条双手指令在快速响应假设下弹中 34/34，恢复较慢的手部模型后只中 21/34，单独加大肘部限扭仍是 21/34。这里没有为慢响应重新编动作，不能据此判定手的能力上限。[对照数据、外壳和手位图](design/arm-load/fairing/README.md)
+**近期顺序**　先复核单键 5 Hz 与松键，再做三音叠奏和双手换位。Shadow 的 6,000 步训练流程检查可以并行进行。遇到同一失效时，先区分指令、传动和琴键回弹，再决定是否动硬件。
 
-- 已有：OpenArm CAD/材料评估、部件机械筛查、SmolVLA/ACT 离线推理记录。
-- 早期试验保留了[ORCA STS + OpenArm 右手集成](experiments/orca-openarm/README.md)，已跑 6 个 MuJoCo 工况；C4 计数 5/5，起音时序失败。另有 [转接件概念 CAD](design/orca-adapter/README.md)；[追加复核](design/orca-adapter/VERIFICATION.md)发现原夹爪干涉和腕部额定力矩超限，当前不能用于制造。
-- 基准入口：[RoboPianist 基准入口](experiments/robopianist/README.md)，含固定上游版本、机器可读配置、默认预览的启动器、运行记录与 checkpoint 保存、主机层行为测试。
-- [双臂负载、改造方案与踩坑记录](design/arm-load/README.md)覆盖 ORCA v2、OpenArm 2.0 和整套 Shadow 接臂试验。用快速手部响应假设和逐曲动作，双手《小星星》34/34。原手部响应沿用这套动作会漏音。
-- 已做 [Shadow 双中指短任务 RL](BASELINES.md#piano-next)。原版整曲训练、ORCA 联合策略、实物验收和首曲整曲演奏仍待完成。
-- 下一首曲目：《Call of Silence》的具体钢琴改编版本、MIDI、段落、速度、指法与踏板信息尚未冻结。未提供曲谱不能记成已训练。
+## 已经知道什么
 
-## 平台与学习路线
-
-OpenArm 提供机械臂与上半身基础，自研灵巧手承担按键，原创外壳形成完整外观。先固定琴前平台；下半身、行走和移动底盘仍为后续方向。手的自由度、驱动、传感器和腕部接口需要按键宽、跨度、重复击键及重量约束设计，尚未选定制造方案。
-
-采用 RoboPianist 的 MuJoCo 琴键/手部环境、乐谱前瞻、指法引导、奖励设计、DroQ/SAC 专用策略训练和音符评价作为起点。原版 Shadow Hand 基准与自研手/OpenArm 适配分别记录。当前锁定的公开代码与 2023 论文有差异，见[配置与复现边界](experiments/robopianist/README.md)。
-
-先完成每曲专用策略和可核对的曲库覆盖，再研究多曲统一策略或 Behavioral Cloning 蒸馏。LLM 规划、选段、纠错与练习安排保留为候选对照；低层控制仍需独立验证，不预设哪种方法胜出。
+| 证据 | 结果与限制 |
+|---|---|
+| [双臂演奏与负载](design/arm-load/fairing/README.md) | ORCA v2 加原臂用预规划动作弹中 34/34。换回早期 STS 手部响应后，沿用同一指令降到 21/34，单改 J4 仍是 21/34。两种响应都还没有实测标定 |
+| [双手试按校准](experiments/two-probe-calibration/README.md) | 社区 STS 模型中，两次换按法通过 156/160，重复相同按法通过 135/160。改变琴键回弹后有[误放行案例](experiments/two-probe-calibration/LESSONS.md) |
+| [Shadow 短任务策略](BASELINES.md#piano-next) | 三个种子都通过 6 击练习，延长至 30 击只有一个仍满足时序。完整 RoboPianist 训练还没跑通 |
+| [转接件复核](design/orca-adapter/VERIFICATION.md) | 早期 STS 安装概念有夹爪干涉和腕部超限。ORCA v2 的后续布局不能替代该接口的实物验证 |
 
 ## 演奏里程碑
 
@@ -39,22 +31,20 @@ OpenArm 提供机械臂与上半身基础，自研灵巧手承担按键，原创
 |---|---|---|
 | P0 原版基准 | 固定版本与配置，验证训练流程，保留示例训练、权重、视频与逐次评价 | 官方示例动作已回放，入口 8 项主机测试通过，真实训练流程待跑 |
 | P1 首曲仿真 | 冻结《Call of Silence》钢琴版本、MIDI/指法/速度；先片段后整曲，记录错音、漏音、时序 | 曲谱与实验未准备完成 |
-| P2 自研手 | 定义可制造/可控制的手模型与腕部接口；音阶、和弦、重复击键与首曲片段 | STS 候选已建模，腕部 CAD 为概念；制造未验证 |
+| P2 自研手 | 定义可制造/可控制的手模型与腕部接口；音阶、和弦、重复击键与首曲片段 | 去壳共架方案待比较，现有腕部 CAD 未通过制造验收 |
 | P3 OpenArm 联合仿真 | 手臂与手联合模型、琴台布局、质量、限位和碰撞，双手跨键与完整首曲 | 已分别仿真 STS 双手和弦校准与 ORCA v2 双手《小星星》，完整首曲待验证 |
 | P4 真实演奏 | 从单键到片段、整曲；同步记录命令、关节反馈、实际 MIDI/音符与视频 | 平台未验收，未执行 |
 | P5 曲库与外观 | 安装原创外壳后复测，逐曲登记完整演奏结果，再评估统一模型 | A/B/C 壳体概念已做惯量和抽样干涉检查，未制造 |
 
-“全曲库”需明确 OST、OP/ED 范围及钢琴编曲版本；按曲目与版本统计，不把同曲片段、不同降速版或人工接管完成混算。阈值在首次诊断后、正式评估前冻结，当前不编造成功率或完成日期。
+按编曲版本统计曲目覆盖。片段、降速和人工接管分别标记。验收阈值在正式评估前冻结。
 
-## 项目入口
+## 实验与技术档案
 
-- [搭建与钢琴硬件接口](BUILD.md)
-- [演奏基准、评价与后续研究](BASELINES.md)
+- [ORCA STS 右手仿真](experiments/orca-openarm/README.md) · [双臂负载筛选](design/arm-load/README.md)
 - [可复用 RoboPianist 运行入口](experiments/robopianist/README.md)
 - [RoboPianist 论文方法与失败经验](https://github.com/Jeffaaay/robotics-research-notes/tree/main/robopianist)
 - [已有材料与 CAD 证据](design/material-review/README.md)
 - [已有离线模型实验](experiments/offline-inference/README.md)
-- [上游版本与来源](upstreams.lock.json)
 
 ## 既有成果与保留边界
 
