@@ -212,8 +212,15 @@
     "Existing material screen failures and structural limits remain; piano simulation does not validate rigidity or manufacturing.",
     "Local checkpoints are not exact-resume snapshots; JAX/Flax serialization and playback still require a real runtime smoke."
   ],
-  "project_scope_updated_date": "2026-12-12",
-  "current_phase": "P0: pinned RoboPianist entry and host tests prepared; environment installation, MuJoCo/JAX simulation/training and custom song preparation not performed. Existing OpenArm hardware and offline-inference evidence remains unchanged.",
+  "project_scope_updated_date": "2026-12-16",
+  "current_phase": "P0 adapter host tests passed. Separate STS chord calibration, ORCA v2 bimanual planning, shell and load simulations, and a short Shadow repetition RL study exist. Original baseline RL, complete target piece and hardware validation remain open.",
+  "two_probe_calibration": {
+    "date": "2026-12-15",
+    "entry": "experiments/two-probe-calibration/README.md",
+    "record": "experiments/two-probe-calibration/record.json",
+    "sources_lock": "experiments/orca-openarm/sources.lock.json",
+    "scope": "Matched simulation only. Score and inverse decision replay, no physics replay or real-key validation."
+  },
   "offline_inference": {
     "measured_date": "2026-11-19",
     "source_lock": "experiments/offline-inference/sources.lock.json",

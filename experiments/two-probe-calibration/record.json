@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-15",
+  "type": "MuJoCo simulations. No training, MIDI file, hardware or procurement.",
+  "upstream_pins": "../orca-openarm/sources.lock.json",
+  "controller": "STS B, tuned triad center1 at nominal pose",
+  "runtime": {
+    "python": "3.12.14",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "seed": {
+    "development": 31519,
+    "held": 982417,
+    "fresh": 618796,
+    "guard": 170853,
+    "witness": 83021
+  },
+  "task": {
+    "onsets_ms": [
+      1000,
+      2200,
+      3400
+    ],
+    "keys": [
+      48,
+      52,
+      55,
+      60,
+      64,
+      67
+    ],
+    "hold_ms": 550,
+    "event_encoding": "ASCII JSON compact list of [onset_ms,key,hold_ms], sorted by time then key; no newline",
+    "sha256": "0422cb7a09616610686578ebb0293450c76d2afe0d5c506bf90e84f7c2107cca"
+  },
+  "primary": {
+    "arm": "AB",
+    "reference": "B",
+    "pairs": 160,
+    "min_difference_pp": 5,
+    "exact_p_below": 0.05
+  },
+  "source_sha256": {
+    "model/actuators.json": "24191e75360fb563b367eab04354da67f76934d9ad481ed911dec906e27cbd23",
+    "model/scene.xml": "082379a630f491f7b89b82c177af34d88ff34e6d665437bba96488ce4b41867f",
+    "model/controller.json": "3ae4c81c7944b6a99399bb217a716103f865cb6c077c1d0a6a2d6d0e4ad773f9",
+    "model/play.py": "3040bb77c240b40c2ba02878fbfcd4e22db191e5c69d916fc8df5becf632db11",
+    "model/servo.py": "e818247274dbd7df2c7746d7e89802c91a981d97ddcfa6b5737de884ea860612",
+    "scorelib.py": "f99ae17df43bfa9609aa30472a1bfb0e252597b5825d2f0091986d6c2dcb19aa",
+    "probe.csv": "56cd9261013662f9cf2aefb249c7dc7a9f79bf8dc0c4427f74eefab004e95928",
+    "fresh.json": "7d41cad3b8606265ef97426a1a7967ded0930ce07e2beb612dde717baeb98d33",
+    "frozen.sha256": "9adce1dd05b74ae1074b1fd1d8d195873761de9efdd4bb5cc4c142ac5f7908d2",
+    "confirm.sha256": "31e2f086609a05319dd87848c6b6c7ccd6962f326e994de50c9f2fbdefeb3dfa",
+    "guard.md": "89c0c4932734d9ef95ee7f7eac94f340406d7e3d3594ef17a2812f55bf8e76b6",
+    "witness.md": "627434ea3f626eb8cb40166af3d4befefc8403a75f79ada40fb07de564bf3006",
+    "confirm_plan.md": "acac4d3054fa7ff9b505635c965a7c69775300a96a3941681843a85f6dbe46bc",
+    "stress.md": "76a7616a07e8d77f20f7fb732d3f7726eb3ff6eb5d4bb6d7cbd030b2dd82d482",
+    "frozen.md": "fbb8860b6afc481bfc20e4c0e3605df95987c1d76f5b5634d5d91a3e173c54e0",
+    "guard.py": "d2c021b1c8bca912cd69b378a4d843fdaef78cbea012ad898614be7de72a44d8",
+    "witness.py": "bfe93083c793aa1f6fcb2109bf16eca39afc684a3ba5c8a37721270835e5ae56",
+    "stress.py": "f76d983cb50b24d709a76f2b18841f464eb425ec4c82906d74f81144c2e51211",
+    "confirm_new.py": "18af35a37290330325d20cbb04ee9568b2ccbc3ffb994c73dc544abd87c76347",
+    "ablate.py": "3449be0da624001fe5c9d2ef24ed9c58f55107f9a31fd7a6593260575574ed5f",
+    "trial.py": "1998b7cc5b3d24fd1f1723317e2263dac674a8c301ce10a3c6b5bf422a3c6225",
+    "pilot.py": "1ac0803c9657e14eaf53ae14c0d1be80e3550a9863f00f5deedbff2d954f9cce",
+    "arms.py": "68c2076a45ccd5781ba829b0d4c26e74101a9ca375c1f77065dda054df82a92b",
+    "heldout.py": "9cfb3f5c252ca3434a7a64bbcf6afc1bf459d1e27f63eed258a8f42b936f7aa1",
+    "trial.csv": "9b8d5e14082eae3a39282322cc3f62764da39123633c6ffc9dd7a123908abf99",
+    "direct.csv": "ae152b3781646b6f7dc6381846e0bfa33947811f84d251d94f3a1cad82ddc8b4",
+    "held.csv": "a2cb69592d6588f47723feb77d5e1d0711ce2ced192f7d5d857dbe8c99cb6aa7",
+    "ablate.csv": "54bf7c1a53a08e572c02235656529f8ac2e00f49ad11a31b61a652d8d7e821cb",
+    "fresh.csv": "8dbcbdb5b1cc193bfc1b1314fcacaa45e1ec6fa0f33c7649a8c2d8f7e8e5b7a1",
+    "stress.csv": "8111f601ce0881955308b30ad96748d94fc3159b833e53b2841c0d81e7af654c",
+    "guard.csv": "0e9f4641d44fe114ba8f3b3b27bd12314afa811e2c426dbc697a7c465bdf389f",
+    "witness.csv": "f412e41294ef559dfdf1d1775681721ebada1498638476e69495089473e80544",
+    "pair.json": "a8dd662a62f98b19d9ab658ec4b031de31d0a99954f4700507ef9090e93495f8",
+    "ikcheck.json": "8a6a6bea34144fa5886d5f168640b0735db4931370932e204cf9d6938d0ff875",
+    "snap.json": "322df5add5e31e20af966457c80f2888433a397e5b2202f374abd31b14dc2ac2"
+  },
+  "tables_sha256_lf": {
+    "scores.csv": "f8ac91b95027c6d91b9131775f88804abd3cd019fe07fef63483b0884b763a53",
+    "lookup.csv": "8ebd4c86fb008c0fa5487d58f5f7c049ebc3e041ee776eee39fdd96c1689295c",
+    "probes.csv": "15dad22f077205f3a49aae6b2cd67828ab35c857fb628780342c5a4424acf30a"
+  },
+  "examples": {
+    "columns": [
+      "target_on_ms",
+      "key",
+      "actual_on_ms",
+      "actual_off_ms",
+      "on_error_ms",
+      "off_error_ms"
+    ],
+    "pair.json": {
+      "position_probe": {
+        "gap_ms": 48,
+        "matched": 2,
+        "probe": [
+          [
+            1000,
+            52,
+            1048,
+            1510,
+            48,
+            -40
+          ],
+          [
+            1000,
+            64,
+            1000,
+            1510,
+            0,
+            -40
+          ]
+        ]
+      },
+      "position_raw": {
+        "gap_ms": 268,
+        "matched": 18
+      },
+      "position_time": {
+        "gap_ms": 218,
+        "matched": 18
+      },
+      "position_time_on_only": {
+        "gap_ms": 262,
+        "matched": 18
+      },
+      "position_position": {
+        "gap_ms": 7,
+        "matched": 18
+      },
+      "clock_probe": {
+        "gap_ms": 48,
+        "matched": 2,
+        "probe": [
+          [
+            1000,
+            52,
+            1048,
+            1558,
+            48,
+            8
+          ],
+          [
+            1000,
+            64,
+            1000,
+            1510,
+            0,
+            -40
+          ]
+        ]
+      },
+      "clock_raw": {
+        "gap_ms": 53,
+        "matched": 18
+      },
+      "clock_time": {
+        "gap_ms": 7,
+        "matched": 18
+      },
+      "clock_time_on_only": {
+        "gap_ms": 9,
+        "matched": 18
+      },
+      "clock_position": {
+        "gap_ms": 89,
+        "matched": 18
+      }
+    },
+    "ikcheck.json": {
+      "nominal": {
+        "gap_ms": 7,
+        "matched": 18
+      },
+      "position_arm": {
+        "gap_ms": 21,
+        "matched": 18
+      },
+      "clock_arm": {
+        "gap_ms": 90,
+        "matched": 18
+      },
+      "position_time_ik": {
+        "gap_ms": 218,
+        "matched": 18
+      },
+      "clock_time_ik": {
+        "gap_ms": 7,
+        "matched": 18
+      }
+    },
+    "snap.json": {
+      "position_combo": {
+        "gap_ms": 11,
+        "matched": 18
+      },
+      "clock_combo": {
+        "gap_ms": 80,
+        "matched": 18
+      },
+      "position_time": {
+        "gap_ms": 218,
+        "matched": 18
+      },
+      "clock_time": {
+        "gap_ms": 7,
+        "matched": 18
+      }
+    }
+  }
+}
