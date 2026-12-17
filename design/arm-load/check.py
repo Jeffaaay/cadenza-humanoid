@@ -14,6 +14,60 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
+def check_fairing():
+    arms = ("base", "J4_12", "J45M")
+    trials = {
+        "fast": (0, 2.6, 28, 0.25),
+        "mild": (0, 2, 14, 0.5),
+        "older": (0, 1, 1, 1),
+        "up": (1, 2.6, 28, 0.25),
+        "down": (-1, 2.6, 28, 0.25),
+        "up2": (2, 2.6, 28, 0.25),
+        "down2": (-2, 2.6, 28, 0.25),
+    }
+    robust = rows("fairing/robust.csv")
+    assert Counter((r["test"], r["arm"]) for r in robust) == Counter(
+        (test, arm) for test in trials for arm in arms
+    ), "incomplete or duplicate fairing conditions"
+    for r in robust:
+        key = r["test"], r["arm"]
+        settings = tuple(float(r[k]) for k in ("z_mm", "speed", "acc", "lat"))
+        assert settings == trials[r["test"]], key
+        hits, missing, extra, held = (int(r[k]) for k in ("matched", "missing", "extra", "held"))
+        assert min(hits, missing, extra, held) >= 0 and hits + missing == int(r["planned"]) == 34, key
+        complete = not (missing or extra or held)
+        assert not complete or r["gap_ms"], key
+        passed = complete and all(
+            0 <= int(r[k]) <= limit
+            for k, limit in (("on_ms", 50), ("off_ms", 100), ("gap_ms", 20))
+        )
+        assert r["pass_all"] == str(passed), key
+        if r["test"] == "down2":
+            assert hits == 34 and int(r["on_ms"]) == 108 and not passed, key
+
+    matched = rows("fairing/matched56.csv")
+    assert Counter(r["design"] for r in matched) == Counter(arms), "fairing designs"
+    for field in ("plan_sha256", "goal_sha256", "trace_sha256"):
+        assert all(len(bytes.fromhex(r[field])) == 32 for r in matched), field
+    for field in ("plan_sha256", "goal_sha256"):
+        assert len({r[field] for r in matched}) == 1, field
+    fast = {r["arm"]: r for r in robust if r["test"] == "fast"}
+    for r in matched:
+        arm = r["design"]
+        assert r["variant"] == "B" and int(r["sigma_ms"]) == 56, arm
+        assert int(r["replays"]) == 5 and int(r["finger_verified"]) == 34, arm
+        assert r["pass_all"] == r["accepted"] == "True", arm
+        assert int(r["nonkey_ms"]) == int(r["limit_ms"]) == 0, arm
+        for field in ("planned", "matched", "missing", "extra", "held", "on_ms", "off_ms",
+                      "gap_ms", "pass_all", "nonkey_ms", "limit_ms", "top_axis", "util_pct"):
+            assert r[field] == fast[arm][field], (arm, field)
+        peak = max(float(r[f"J{i}_peak"]) / float(r[f"J{i}_cap"]) for i in range(1, 8))
+        assert abs(100 * peak - float(r["util_pct"])) < 0.0001, arm
+    traces = {r["design"]: r["trace_sha256"] for r in matched}
+    assert traces["base"] == traces["J4_12"] != traces["J45M"], "fairing traces"
+    print("3 matched fairing designs and 21 response/height cases verified.")
+
+
 def check():
     if not __debug__:
         raise ValueError("Run without -O")
@@ -119,6 +173,7 @@ def check():
         sum(bool(r["stop_ms"]) for r in shadow),
         "early stops",
     )
+    check_fairing()
 
 
 if __name__ == "__main__":
