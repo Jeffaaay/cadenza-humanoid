@@ -2,7 +2,7 @@
 
 ## One integration line and two mechanical studies
 
-Project 89 is the project, YMIR 01 is the fixed upper-body pianist, and KEY 89 is the separate physical start key. The GitHub repository is `Jeffaaay/project-89-robot`. Keep the slug until an explicit remote rename.
+Project 89 is the project, YMIR 01 is the fixed upper-body pianist, and KEY 89 is the separate physical start key. The GitHub repository is [Jeffaaay/project-89](https://github.com/Jeffaaay/project-89). Keep the slug until an explicit remote rename.
 
 The first complete target is Call of Silence, with theDOGS as a later candidate. Keep P0–P5 in README.md, performance criteria in BASELINES.md, interfaces in BUILD.md and source pins in upstreams.lock.json. Preserve historical results and the optional fault-injection research. Lower body work remains deferred.
 
