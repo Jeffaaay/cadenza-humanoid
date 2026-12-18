@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "checked_date": "2026-10-22",
-  "purpose": "Piano-first OpenArm fixed upper body with custom dexterous hands and original shell. Call of Silence first, then a defined Attack on Titan piano repertoire. Historical hardware/material evidence retained; source inspection is not compatibility or training validation.",
+  "purpose": "Project 89 studies piano performance with OpenArm and dexterous hands. Historical hardware and material evidence is retained. Source inspection alone does not validate compatibility or training.",
   "sources": [
     {
       "name": "openarm_hardware",
@@ -205,7 +205,7 @@
   ],
   "unresolved": [
     "New project name undecided; retain current repository name.",
-    "Call of Silence piano arrangement, MIDI/NoteSequence, fingering, tempo and full Attack on Titan repertoire scope not frozen.",
+    "Evaluation score, MIDI/NoteSequence, fingering, tempo and test segments remain to be fixed.",
     "Python/JAX/CUDA and environment dependency combination not validated; source commits are not a complete reproducible runtime lock.",
     "Custom hand geometry, actuators, dimensions, fingering mapping and wrist interface undefined; no direct Shadow Hand weight transfer.",
     "OpenArm structure, calibration, shell mass/collisions and real piano response remain unvalidated.",
