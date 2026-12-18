@@ -1,8 +1,12 @@
-# Cadenza Pianist
+# Project 89
 
 ## One integration line and two mechanical studies
 
-Keep the current GitHub slug until an explicit remote rename. The goal is piano performance with OpenArm, custom hands and an original shell. The first complete target is Call of Silence. Keep P0–P5 in README.md, performance criteria in BASELINES.md, interfaces in BUILD.md and source pins in upstreams.lock.json. Preserve historical results and the optional fault-injection research. Lower body work remains deferred.
+Project 89 is the project, YMIR 01 is the fixed upper-body pianist, and KEY 89 is the separate physical start key. The GitHub repository is `Jeffaaay/project-89-robot`. Keep the slug until an explicit remote rename.
+
+The first complete target is Call of Silence, with theDOGS as a later candidate. Keep P0–P5 in README.md, performance criteria in BASELINES.md, interfaces in BUILD.md and source pins in upstreams.lock.json. Preserve historical results and the optional fault-injection research. Lower body work remains deferred.
+
+Use the [2008 Mark III appearance reference](BUILD.md#ymir-01) for the planned shell over OpenArm 2.0 and custom hands. Credit the source design and keep the previous A/B/C arm fairing results tied to their tested geometries. The [KEY 89 interaction](BUILD.md#key-89) is proposed. Keep its events separate from the 88 musical keys.
 
 | Scope | Branch | Owned files |
 |---|---|---|

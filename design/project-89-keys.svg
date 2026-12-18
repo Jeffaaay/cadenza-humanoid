@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="title desc">
+  <title id="title">Project 89 · 88 piano keys and KEY 89</title>
+  <desc id="desc">The piano spans A0 through C8, with 52 white keys and 36 black keys. The separate white key on the right requests a performance.</desc>
+  <defs>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#212328"/>
+      <stop offset="1" stop-color="#111216"/>
+    </linearGradient>
+    <linearGradient id="ivory" x2="0" y2="1">
+      <stop stop-color="#cac7c0"/>
+      <stop offset=".14" stop-color="#ece9e1"/>
+      <stop offset=".8" stop-color="#faf8f1"/>
+      <stop offset="1" stop-color="#f1eee6"/>
+    </linearGradient>
+    <linearGradient id="ebony" x2="0" y2="1">
+      <stop stop-color="#101114"/>
+      <stop offset=".92" stop-color="#222327"/>
+      <stop offset="1" stop-color="#35363b"/>
+    </linearGradient>
+    <!-- Local origin at the back left of a white key. Pitch 19, face 18. -->
+    <g id="white">
+      <rect width="18" height="122" rx="1.8" fill="#aea99f"/>
+      <rect width="18" height="118" rx="1.8" fill="url(#ivory)"/>
+    </g>
+    <g id="black">
+      <rect width="12" height="78" rx="1.5" fill="#050609"/>
+      <rect x="1" width="10" height="73" rx="1" fill="url(#ebony)"/>
+      <path d="M2 72.5h8" stroke="#57585c"/>
+    </g>
+    <g id="octave">
+      <use xlink:href="#white" x="0"/>
+      <use xlink:href="#white" x="19"/>
+      <use xlink:href="#white" x="38"/>
+      <use xlink:href="#white" x="57"/>
+      <use xlink:href="#white" x="76"/>
+      <use xlink:href="#white" x="95"/>
+      <use xlink:href="#white" x="114"/>
+      <use xlink:href="#black" x="11"/>
+      <use xlink:href="#black" x="33"/>
+      <use xlink:href="#black" x="68"/>
+      <use xlink:href="#black" x="89"/>
+      <use xlink:href="#black" x="110"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="240" rx="12" fill="url(#case)"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#f6f3eb">
+    <g font-size="16" fill="#bec0c4">
+      <text x="47" y="47">A0</text>
+      <text x="1016" y="47">C8</text>
+    </g>
+    <path d="M74 41.5H456M607 41.5H989" stroke="#53555b"/>
+    <g font-size="21" font-weight="700" letter-spacing="2">
+      <text x="532" y="48">88 KEYS</text>
+      <text x="1122" y="48" fill="#ecc68d">KEY 89</text>
+    </g>
+  </g>
+
+  <g id="piano" transform="translate(38 78)">
+    <rect x="-8" y="-12" width="1003" height="142" rx="5" fill="#090a0c" stroke="#38393e"/>
+    <rect y="-5" width="987" height="5" fill="#863138"/>
+    <!-- A0, B-flat 0, B0 -->
+    <use xlink:href="#white" x="0"/>
+    <use xlink:href="#white" x="19"/>
+    <use xlink:href="#black" x="15"/>
+    <!-- C1 to B7 -->
+    <use xlink:href="#octave" x="38"/>
+    <use xlink:href="#octave" x="171"/>
+    <use xlink:href="#octave" x="304"/>
+    <use xlink:href="#octave" x="437"/>
+    <use xlink:href="#octave" x="570"/>
+    <use xlink:href="#octave" x="703"/>
+    <use xlink:href="#octave" x="836"/>
+    <!-- C8 -->
+    <use xlink:href="#white" x="969"/>
+  </g>
+
+  <g id="key-89" transform="translate(1112 78)">
+    <rect x="-12" y="-12" width="42" height="142" rx="5" fill="#0a0b0d" stroke="#ccaa76" stroke-width="1.5"/>
+    <rect y="-5" width="18" height="5" fill="#a8323d"/>
+    <use xlink:href="#white"/>
+  </g>
+</svg>
