@@ -29,7 +29,7 @@
 
 | 参数 | baseline | smoke |
 |---|---|---|
-| 曲目 | 内置 TwinkleTwinkleRousseau | 同左 |
+| 基准环境 | [固定配置](profiles.json)中的内置任务 | 同左 |
 | 环境步预算 | 5,000,000 | 6,000 |
 | 随机探索 warmup | 5,000 | 5,000 |
 | Replay capacity / batch | 1,000,000 / 256 | 10,000 / 256 |
@@ -92,9 +92,9 @@ smoke 跨过 warmup，执行梯度更新、一次评估及最后 checkpoint。�
 
 smoke 通过并检查产物后，用相同参数路径改为 `--profile baseline` 与一个新的输出目录。建议对 seed 42、43、44 分别运行；一次一个配置，先估计耗时和资源，再安排完整预算。训练过程默认禁用 W&B 云上传，指标写在本地。
 
-### 5. 《Call of Silence》
+### 5. 自定义乐谱
 
-为命令增加 `--midi /absolute/path/to/call-of-silence.proto`，也支持 .mid。记录实际编曲、来源、速度、段落和文件 SHA256；尚未提供该文件，本项目没有附带或声称已有该曲训练结果。
+在命令中加入 `--midi /absolute/path/to/score.proto`，也支持 `.mid`。记录所用编曲、来源、速度、截取区间和文件 SHA256。自定义乐谱的结果与内置基准分开报告。
 
 锁定 suite.load 本身支持 midi_file，但原 train.py 未暴露参数；本入口将它接通。原始 MIDI 通常没有指法；has_fingering 是上游启发式检查，不证明指法语义正确。当前环境在缺失指法时使用 OT fingering reward，需要记录并与人工指法基准区分。不是把 `--disable-fingering-reward` 当成真正“无任何指法 shaping”的消融。
 
