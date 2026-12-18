@@ -238,6 +238,47 @@
     "verification": "All six summaries reproduced; nominal J7 exceeds 3 Nm rated torque; candidate adapter intersects retained gripper; no fabrication release",
     "verification_sources": "design/orca-adapter/verification-sources.json"
   },
+  "wuji_hand_target": {
+    "date": "2026-12-17",
+    "target": "WUJI Hand 2.3 Beta non-tactile",
+    "brief": "hardware/hand/README.md",
+    "joint_table": "hardware/hand/wuji-targets.csv",
+    "scope": "Public performance targets only. The earlier OpenArm simulation uses SuperDex Hand 2 Beta 1. No Hand 2.3 hardware measurements or complete training.",
+    "reference_sources": {
+      "wuji23-specs.md": {
+        "url": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/specs.md",
+        "sha256": "545a261fb22746cff6f6ed59c7acf8ac2838ee77a985854f01e82461c1c5d535"
+      },
+      "wuji23-joint-table.md": {
+        "url": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/joint-table.md",
+        "sha256": "9ca69f804f74c6fbeea474dce2b81d25376d22e18a598e765412997f9ee849a9"
+      },
+      "wuji23-best-practices.md": {
+        "url": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/best-practices.md",
+        "sha256": "c71143364e5e36c01a21fa950192b274de5c467354b49d8c15f1cd9ace643a9a"
+      },
+      "wuji23-resources.md": {
+        "url": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/resources.md",
+        "sha256": "a670816c6400240d71ef73c80e610faff16d8a8cfd361a53f171f11341d5af1f"
+      },
+      "wuji23-about.md": {
+        "url": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/about.md",
+        "sha256": "0978464afcffe3087aa65b0ff41c7096b6aa1871b4f361d407196b8ee38f2819"
+      },
+      "wuji23-mit-control.md": {
+        "url": "https://docs.wuji.tech/docs/zh/wuji-hand2/v2.3/mit-control.md",
+        "sha256": "92c15e37f67e43ea1e98c1025b8331210863e789252230640d980da12ec8ade0"
+      },
+      "wuji22-left-reference.xml": {
+        "url": "https://github.com/wuji-technology/wuji-description/blob/9d718e1f9cec3f2916094d2a53d4abc2240505d9/hand2/hand2_2/body/mjcf/left.xml",
+        "sha256": "a7f1aa10ef640888bb22fa5f0dc1d6637dd290280c7d034e1d5bcc6c2a1dda04"
+      },
+      "superdex_hand2_beta1": {
+        "url": "https://github.com/facebookresearch/project_superdex/tree/a047ff39d8d8f569ff6df6cc5a3b7bf6eb479ef4/assets/bots/hands/wuji_hand2_beta1",
+        "scope": "Earlier simulation reference only. No measured actuator torque."
+      }
+    }
+  },
   "arm_load_2026_12_15": {
     "entry": "design/arm-load/README.md",
     "sources_and_input_hashes": "design/arm-load/inputs.json",
