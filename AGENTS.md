@@ -1,12 +1,12 @@
 # Project 89
 
+Limit public documentation, metadata, examples and commit messages to Project 89 and its technical work. Keep internal creative notes outside the repository.
+
 ## One integration line and two mechanical studies
 
-Project 89 is the project, YMIR 01 is the fixed upper-body pianist, and KEY 89 is the separate physical start key. The GitHub repository is [Jeffaaay/project-89](https://github.com/Jeffaaay/project-89). Keep the slug until an explicit remote rename.
+Project 89 is a piano robotics project using OpenArm 2.0 and custom hands. The GitHub repository is [Jeffaaay/project-89](https://github.com/Jeffaaay/project-89). Keep the slug until an explicit remote rename.
 
-The first complete target is Call of Silence, with theDOGS as a later candidate. Keep P0–P5 in README.md, performance criteria in BASELINES.md, interfaces in BUILD.md and source pins in upstreams.lock.json. Preserve historical results and the optional fault-injection research. Lower body work remains deferred.
-
-Use the [2008 Mark III appearance reference](BUILD.md#ymir-01) for the planned shell over OpenArm 2.0 and custom hands. Credit the source design and keep the previous A/B/C arm fairing results tied to their tested geometries. The [KEY 89 interaction](BUILD.md#key-89) is proposed. Keep its events separate from the 88 musical keys.
+Keep P0–P5 in README.md, performance criteria in BASELINES.md, interfaces in BUILD.md and source pins in upstreams.lock.json. Preserve historical results, including the test geometry for each arm load case, and the optional fault-injection research. Lower body work remains deferred.
 
 | Scope | Branch | Owned files |
 |---|---|---|
@@ -32,7 +32,7 @@ Integration on `main` owns the root documents, source pins, shared models, simul
 
 Use experiments/robopianist as the single executable entry. It includes source pins, baseline versus smoke profiles, a dry-run-first launcher, local records, retained videos/checkpoint hooks and host tests.
 
-Source pins are not a validated dependency lock. Distinguish static/host tests, MuJoCo simulation, RL training and real robot results. No Call of Silence MIDI is selected yet. Do not claim this current-code baseline is byte-identical to the 2023 paper: discount, activation, physics timestep and missing-fingering reward differ.
+Source pins are not a validated dependency lock. Distinguish static/host tests, MuJoCo simulation, RL training and real robot results. The full-length evaluation score has not been frozen. Do not claim this current-code baseline is byte-identical to the 2023 paper: discount, activation, physics timestep and missing-fingering reward differ.
 
 The adapter preserves sac.py and task rewards while fixing train/eval timestep mixing, dataclass default compatibility and output retention. Record adaptations in NOTICE and run snapshots. Checkpoints do not include replay/environment state and are not exact training-resume snapshots.
 
