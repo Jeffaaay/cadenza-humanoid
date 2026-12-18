@@ -1,8 +1,10 @@
-# Working on Cadenza Humanoid
+# Project 89
+
+Limit public documentation, metadata, examples and commit messages to Project 89 and its technical work. Keep internal creative notes outside the repository.
 
 ## Active direction — 2026-12-12
 
-The user approved a piano-first project: OpenArm arms/fixed upper body, custom dexterous hands and an original shell; Call of Silence first, then a defined Attack on Titan piano repertoire. The new project name is undecided. Retain the current repository name until the user supplies one.
+Project 89 studies piano performance with OpenArm and custom dexterous hands. Keep the current repository name until an explicit remote rename.
 
 Maintain P0–P5 in README.md, evaluation in BASELINES.md, hardware interfaces in BUILD.md and source pins in upstreams.lock.json. Pick-and-place, folding and fault-injection research are historical or optional follow-up, not prerequisites for the new piano goal. Lower body remains deferred.
 
@@ -21,7 +23,7 @@ Maintain P0–P5 in README.md, evaluation in BASELINES.md, hardware interfaces i
 
 Use experiments/robopianist as the single executable entry. It includes source pins, baseline versus smoke profiles, a dry-run-first launcher, local records, retained videos/checkpoint hooks and host tests.
 
-Source pins are not a validated dependency lock. Distinguish static/host tests, MuJoCo simulation, RL training and real robot results. No Call of Silence MIDI is selected yet. Do not claim this current-code baseline is byte-identical to the 2023 paper: discount, activation, physics timestep and missing-fingering reward differ.
+Source pins are not a validated dependency lock. Distinguish static/host tests, MuJoCo simulation, RL training and real robot results. The full-length evaluation score has not been frozen. Do not claim this current-code baseline is byte-identical to the 2023 paper: discount, activation, physics timestep and missing-fingering reward differ.
 
 The adapter preserves sac.py and task rewards while fixing train/eval timestep mixing, dataclass default compatibility and output retention. Record adaptations in NOTICE and run snapshots. Checkpoints do not include replay/environment state and are not exact training-resume snapshots.
 
